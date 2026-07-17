@@ -1,0 +1,46 @@
+=================================================================
+  REPORTE FASE 7B — ANÁLISIS EXPLORATORIO DE CONDICIONES DE CONTROL
+  Tesis: Comparación de algoritmos ML / Diabetes Tipo 2
+  Investigador: Fredy Edgardo Castellon Osorto
+  Fecha y hora: 2026-07-15 07:12:23
+  NOTA: estos son análisis DESCRIPTIVOS/EXPLORATORIOS, no un
+  contraste de hipótesis formal como Fase 7 — se describe el
+  comportamiento observado, no se declara 'hipótesis confirmada'.
+=================================================================
+
+=================================================================
+  2.1 WILCOXON SIGNED-RANK — NORMALIZACIÓN (Balanceo fijo en SMOTE, pareado por fold)
+=================================================================
+  Grupo A: MinMax Scaling + SMOTE (Run_ID=FASE5)  — n = 5 algoritmos x 10 folds = 50
+  Grupo B: Z-score Standardization + SMOTE (Run_ID=FASE5) — n = 5 algoritmos x 10 folds = 50, pareado 1 a 1 con el Grupo A por (Algoritmo, Fold)
+
+  n pares (Algoritmo x Fold) = 50
+  W = 347.00   z = -0.0681   p-valor = 0.9457   alfa = 0.05
+  Recall medio: MinMax=0.7011  |  Z-score=0.7033
+  Se observa un comportamiento similar en Recall entre normalizaciones, pareado por fold (Recall medio MinMax=0.7011, Z-score=0.7033); Z-score Standardization presenta el valor medio más alto, sin diferencia estadísticamente detectable.
+  r (z/√n) = -0.0112  (insignificante (< 0.10))
+
+=================================================================
+  2.2 MANN-WHITNEY U — BALANCEO (ambas normalizaciones agregadas)
+=================================================================
+  Grupo A: Con SMOTE (Run_ID=FASE5) — n = 5 algoritmos x 2 normalizaciones x 10 folds = 100
+  Grupo B: Sin SMOTE (Run_ID=FASE6) — n = 5 algoritmos x 2 normalizaciones x 10 folds = 100
+
+  n(Con SMOTE) = 100   n(Sin SMOTE) = 100
+  U = 7753.00   p-valor = 0.000000   alfa = 0.05
+  Recall medio: Con SMOTE=0.7022  |  Sin SMOTE=0.5916
+  Se observa una diferencia en Recall entre condiciones de balanceo (Recall medio Con SMOTE=0.7022, Sin SMOTE=0.5916); SMOTE muestra un Recall medio mayor, diferencia estadísticamente detectable.
+  r biserial por rangos = -0.5506  (grande (~0.50 o más))
+
+=================================================================
+  RESULTADO FINAL
+=================================================================
+  Fase 7B completada.
+
+  Salidas generadas:
+    MySQL      → resultados_estadisticos (Fase='7B', 4 filas: 1 Wilcoxon signed-rank + 1 r (z/√n) [normalización, pareado] + 1 Mann-Whitney U + 1 Correlación biserial por rangos [balanceo, independiente])
+    CSV        → resultados/csv/resultados_estadisticos.csv (actualizado)
+    Reporte    → resumenes/fase7b_exploratorio/reporte_fase7b.txt
+
+  Puede confirmar 'Fase 7B confirmada, sigue'.
+=================================================================

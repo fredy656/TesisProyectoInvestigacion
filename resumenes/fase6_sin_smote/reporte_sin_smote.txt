@@ -1,0 +1,56 @@
+=================================================================
+  REPORTE FASE 6 — EXPERIMENTO SIN SMOTE (análisis de sensibilidad)
+  Tesis: Comparación de algoritmos ML / Diabetes Tipo 2
+  Investigador: Fredy Edgardo Castellon Osorto
+  Fecha y hora: 2026-07-11 01:23:09
+  Configuración: 5 algoritmos x 2 normalizaciones x 10 folds x SIN balanceo = 100 casos
+  NOTA: reporte completado manualmente tras un fallo de guardado en FRE_LightGBM.docx (archivo bloqueado por estar abierto). Los datos en MySQL/CSV se registraron correctamente durante la corrida; el Word se regeneró aparte desde MySQL sin perder ningún dato.
+=================================================================
+
+=================================================================
+  2. RESULTADOS POR ALGORITMO (SIN SMOTE) — desde MySQL
+=================================================================
+    Regresión Logística   : Recall promedio=0.5433  (min=0.4231, max=0.7692, 20 casos)
+    SVM                   : Recall promedio=0.5336  (min=0.4074, max=0.6296, 20 casos)
+    Random Forest         : Recall promedio=0.6249  (min=0.5000, max=0.7308, 20 casos)
+    XGBoost               : Recall promedio=0.6264  (min=0.4231, max=0.7778, 20 casos)
+    LightGBM              : Recall promedio=0.6298  (min=0.4231, max=0.7407, 20 casos)
+
+=================================================================
+  3. VERIFICACIÓN DE INTEGRIDAD COMPLETA (Fase 5 + Fase 6)
+=================================================================
+  Integridad verificada: 200 casos OK (total en BD: 200)
+
+=================================================================
+  4. COMPARACIÓN RÁPIDA — RECALL PROMEDIO CON vs SIN SMOTE
+=================================================================
+    LightGBM               | Sin balanceo           | Recall=0.6298
+    LightGBM               | SMOTE (intra-fold)     | Recall=0.6707
+    Random Forest          | Sin balanceo           | Recall=0.6249
+    Random Forest          | SMOTE (intra-fold)     | Recall=0.6898
+    Regresión Logística    | Sin balanceo           | Recall=0.5433
+    Regresión Logística    | SMOTE (intra-fold)     | Recall=0.7128
+    SVM                    | Sin balanceo           | Recall=0.5336
+    SVM                    | SMOTE (intra-fold)     | Recall=0.7536
+    XGBoost                | Sin balanceo           | Recall=0.6264
+    XGBoost                | SMOTE (intra-fold)     | Recall=0.6841
+
+=================================================================
+  5. RESUMEN DE FASE 6
+=================================================================
+  Total de casos registrados : 100 (Fase 6) — 200 acumulados (Fase 5 + Fase 6)
+
+  Salidas generadas:
+    MySQL      → tabla registro_experimental (200 filas totales)
+    CSV        → resultados/csv/fre_casos.csv (200 filas)
+    Word       → resultados/fichas_word/FRE_RL.docx (acumulado)
+                 resultados/fichas_word/FRE_SVM.docx (acumulado)
+                 resultados/fichas_word/FRE_RF.docx (acumulado)
+                 resultados/fichas_word/FRE_XGBoost.docx (acumulado)
+                 resultados/fichas_word/FRE_LightGBM.docx (regenerado tras fallo de guardado — ver nota al inicio)
+    MySQL      → tabla resumen_configuracion (20 filas: 10 SMOTE + 10 sin balanceo)
+    CSV        → resultados/csv/resumen_configuracion.csv (20 filas)
+    Reporte    → resumenes/fase6_sin_smote/reporte_sin_smote.txt
+
+  Puede confirmar 'Fase 6 confirmada, sigue'.
+=================================================================

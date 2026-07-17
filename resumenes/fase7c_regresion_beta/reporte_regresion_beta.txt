@@ -1,0 +1,89 @@
+=================================================================
+  REPORTE FASE 7C — REGRESIÓN BETA (modelo conjunto con interacciones)
+  Tesis: Comparación de algoritmos ML / Diabetes Tipo 2
+  Investigador: Fredy Edgardo Castellon Osorto
+  Fecha y hora: 2026-07-14 12:21:06
+  Alfa = 0.05
+
+  Modelo: Recall ~ Algoritmo + Normalización + Balanceo + Algoritmo:Balanceo
+  Categorías de referencia: Algoritmo=Regresión Logística, Normalización=MinMax Scaling, Balanceo=SMOTE (intra-fold)
+  Los 200 casos de Fase 5 + Fase 6 se usan en UN SOLO modelo (no se dividen en 4 análisis como en Fase 7) -- precisamente para poder estimar la interacción Algoritmo:Balanceo.
+=================================================================
+
+=================================================================
+  1. DATOS DE ENTRADA
+=================================================================
+  200 casos cargados (Run_ID IN FASE5, FASE6)
+  Corrección Smithson-Verkuilen (y'=(y*(n-1)+0.5)/n) aplicada: NO (no hay valores exactamente 0 o 1 en Recall)
+  Matriz de diseño: 200 filas x 11 columnas: ['const', 'Algoritmo_SVM', 'Algoritmo_Random Forest', 'Algoritmo_XGBoost', 'Algoritmo_LightGBM', 'Normalizacion_Z-score Standardization', 'Balanceo_Sin balanceo', 'Algoritmo_SVM:Balanceo_Sin balanceo', 'Algoritmo_Random Forest:Balanceo_Sin balanceo', 'Algoritmo_XGBoost:Balanceo_Sin balanceo', 'Algoritmo_LightGBM:Balanceo_Sin balanceo']
+
+=================================================================
+  2. AJUSTANDO EL MODELO DE REGRESIÓN BETA
+=================================================================
+                              BetaModel Results                               
+==============================================================================
+Dep. Variable:                      y   Log-Likelihood:                 186.59
+Model:                      BetaModel   AIC:                            -349.2
+Method:            Maximum Likelihood   BIC:                            -309.6
+Date:                Tue, 14 Jul 2026                                         
+Time:                        12:21:06                                         
+No. Observations:                 200                                         
+Df Residuals:                     188                                         
+Df Model:                          10                                         
+=================================================================================================================
+                                                    coef    std err          z      P>|z|      [0.025      0.975]
+-----------------------------------------------------------------------------------------------------------------
+const                                             0.9402      0.105      8.961      0.000       0.735       1.146
+Algoritmo_SVM                                     0.2108      0.145      1.452      0.146      -0.074       0.495
+Algoritmo_Random Forest                          -0.1611      0.140     -1.152      0.249      -0.435       0.113
+Algoritmo_XGBoost                                -0.1688      0.140     -1.208      0.227      -0.443       0.105
+Algoritmo_LightGBM                               -0.2348      0.139     -1.689      0.091      -0.507       0.038
+Normalizacion_Z-score Standardization             0.0105      0.061      0.173      0.863      -0.108       0.129
+Balanceo_Sin balanceo                            -0.7694      0.136     -5.669      0.000      -1.035      -0.503
+Algoritmo_SVM:Balanceo_Sin balanceo              -0.2559      0.194     -1.317      0.188      -0.637       0.125
+Algoritmo_Random Forest:Balanceo_Sin balanceo     0.4891      0.192      2.554      0.011       0.114       0.864
+Algoritmo_XGBoost:Balanceo_Sin balanceo           0.5182      0.192      2.705      0.007       0.143       0.894
+Algoritmo_LightGBM:Balanceo_Sin balanceo          0.5808      0.191      3.040      0.002       0.206       0.955
+precision                                         3.1400      0.098     32.000      0.000       2.948       3.332
+=================================================================================================================
+
+=================================================================
+  3. COEFICIENTES DEL MODELO (submodelo de la media)
+=================================================================
+  Intercepto (línea base: Regresión Logística + MinMax Scaling + SMOTE (intra-fold)) coef=  0.9402  EE= 0.1049  z=  8.961  p=0.0000  *SIGNIFICATIVO*
+  Algoritmo = SVM                                                        coef=  0.2108  EE= 0.1452  z=  1.452  p=0.1464  
+  Algoritmo = Random Forest                                              coef= -0.1611  EE= 0.1398  z= -1.152  p=0.2493  
+  Algoritmo = XGBoost                                                    coef= -0.1688  EE= 0.1398  z= -1.208  p=0.2271  
+  Algoritmo = LightGBM                                                   coef= -0.2348  EE= 0.1390  z= -1.689  p=0.0913  
+  Normalización = Z-score Standardization                                coef=  0.0105  EE= 0.0606  z=  0.173  p=0.8628  
+  Balanceo = Sin balanceo                                                coef= -0.7694  EE= 0.1357  z= -5.669  p=0.0000  *SIGNIFICATIVO*
+  Interacción: Algoritmo=SVM x Balanceo=Sin balanceo                     coef= -0.2559  EE= 0.1943  z= -1.317  p=0.1878  
+  Interacción: Algoritmo=Random Forest x Balanceo=Sin balanceo           coef=  0.4891  EE= 0.1915  z=  2.554  p=0.0107  *SIGNIFICATIVO*
+  Interacción: Algoritmo=XGBoost x Balanceo=Sin balanceo                 coef=  0.5182  EE= 0.1916  z=  2.705  p=0.0068  *SIGNIFICATIVO*
+  Interacción: Algoritmo=LightGBM x Balanceo=Sin balanceo                coef=  0.5808  EE= 0.1910  z=  3.040  p=0.0024  *SIGNIFICATIVO*
+
+=================================================================
+  4. PSEUDO R-CUADRADO (McFadden)
+=================================================================
+  Pseudo R² (McFadden) = 0.3345
+
+=================================================================
+  5. INTERPRETACIÓN EN LENGUAJE SIMPLE
+=================================================================
+  - Ningún algoritmo mostró un coeficiente significativamente distinto de Regresión Logística (categoría de referencia) en este modelo conjunto.
+  - La normalización NO resultó significativa como predictor del Recall en este modelo.
+  - El balanceo SÍ resultó significativo como predictor del Recall en este modelo.
+  - La interacción Algoritmo:Balanceo SÍ fue significativa en: Interacción: Algoritmo=Random Forest x Balanceo=Sin balanceo, Interacción: Algoritmo=XGBoost x Balanceo=Sin balanceo, Interacción: Algoritmo=LightGBM x Balanceo=Sin balanceo -- esto indica que el efecto de SMOTE SÍ depende de qué algoritmo se use.
+
+=================================================================
+  RESULTADO FINAL
+=================================================================
+  Fase 7C (Regresión Beta) completada.
+
+  Salidas generadas:
+    MySQL      → regresion_beta (11 filas de coeficientes + 1 fila Pseudo_R2_McFadden = 12 filas totales)
+    CSV        → resultados/csv/regresion_beta.csv
+    Reporte    → resumenes/fase7c_regresion_beta/reporte_regresion_beta.txt
+
+  Puede confirmar 'Fase 7C confirmada, sigue'.
+=================================================================

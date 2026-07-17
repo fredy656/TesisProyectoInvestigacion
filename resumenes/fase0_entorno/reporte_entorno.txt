@@ -1,0 +1,85 @@
+=================================================================
+  REPORTE DE VERIFICACIÓN DE ENTORNO — FASE 0
+  Tesis: Comparación de algoritmos ML / Diabetes Tipo 2
+  Investigador: Fredy Edgardo Castellon Osorto
+  Fecha y hora: 2026-06-30 09:49:06
+=================================================================
+
+=================================================================
+  1. VERSIÓN DE PYTHON
+=================================================================
+  [OK] Python 3.13.7
+
+=================================================================
+  2. LIBRERÍAS REQUERIDAS
+=================================================================
+  [OK]    scikit-learn                   → 1.8.0
+  [OK]    imbalanced-learn               → 0.14.1
+  [OK]    xgboost                        → 3.2.0
+  [OK]    lightgbm                       → 4.6.0
+  [OK]    pandas                         → 3.0.3
+  [OK]    numpy                          → 2.4.6
+  [OK]    joblib                         → 1.5.3
+  [OK]    streamlit                      → 1.58.0
+  [OK]    scipy                          → 1.17.1
+  [OK]    mysql-connector-python         → 9.7.0
+  [OK]    python-docx                    → 1.2.0
+
+=================================================================
+  3. DATASETS CSV
+=================================================================
+
+  --- PIDD (Pima Indians Diabetes Database) ---
+  [OK] Archivo encontrado: PimaIndiansDiabetesDatabase.csv
+  [OK] Dimensiones: 768 filas × 9 columnas
+  [OK] Columnas: ['Pregnancies', 'Glucose', 'BloodPressure', 'SkinThickness', 'Insulin', 'BMI', 'DiabetesPedigreeFunction', 'Age', 'Outcome']
+  [OK] Clases  → Outcome 0 (no diabético): 500 (65.1%)
+                 Outcome 1 (diabético)   : 268 (34.9%)
+  [INFO] Ceros biológicos detectados:
+         Glucose                       :    5 ceros (0.7%)
+         BloodPressure                 :   35 ceros (4.6%)
+         SkinThickness                 :  227 ceros (29.6%)
+         Insulin                       :  374 ceros (48.7%)
+         BMI                           :   11 ceros (1.4%)
+
+  --- Frankfurt Hospital Diabetes Dataset ---
+  [OK] Archivo encontrado: FrankfurtHospitalDiabetesDataset.csv
+  [OK] Dimensiones: 2000 filas × 9 columnas
+  [OK] Columnas: ['Pregnancies', 'Glucose', 'BloodPressure', 'SkinThickness', 'Insulin', 'BMI', 'DiabetesPedigreeFunction', 'Age', 'Outcome']
+  [OK] Clases  → Outcome 0 (no diabético): 1316 (65.8%)
+                 Outcome 1 (diabético)   : 684 (34.2%)
+  [INFO] Ceros biológicos detectados:
+         Glucose                       :   13 ceros (0.7%)
+         BloodPressure                 :   90 ceros (4.5%)
+         SkinThickness                 :  573 ceros (28.6%)
+         Insulin                       :  956 ceros (47.8%)
+         BMI                           :   28 ceros (1.4%)
+
+=================================================================
+  4. CONEXIÓN MYSQL (XAMPP)
+=================================================================
+  [OK] Conexión a MySQL (localhost, root, sin password) exitosa
+
+=================================================================
+  5. ESTRUCTURA DE CARPETAS DEL PROYECTO
+=================================================================
+  [OK] fases
+  [OK] instrumento
+  [OK] dashboard
+  [OK] modelos
+  [OK] data_procesada
+  [OK] resultados\csv
+  [OK] resultados\fichas_word
+  [OK] graficas\fase2_eda
+  [OK] graficas\fase3_preprocesamiento
+  [OK] graficas\fase7_estadistico
+  [OK] graficas\fase9_finales
+  [OK] resumenes\fase0_entorno
+  [OK] resumenes\resumen_general
+
+=================================================================
+  RESULTADO FINAL
+=================================================================
+  ENTORNO LISTO — Todas las verificaciones pasaron correctamente.
+  Puede confirmar 'Fase 0 confirmada' para avanzar a la Fase 1.
+=================================================================

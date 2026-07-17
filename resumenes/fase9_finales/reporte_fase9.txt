@@ -1,0 +1,83 @@
+=================================================================
+  REPORTE FASE 9 — VISUALIZACIONES FINALES
+  Tesis: Comparación de algoritmos ML / Diabetes Tipo 2
+  Investigador: Fredy Edgardo Castellon Osorto
+  Fecha y hora: 2026-07-15 11:35:26
+=================================================================
+
+=================================================================
+  1. HEATMAP — RECALL POR CONFIGURACIÓN
+=================================================================
+  [OK] heatmap_recall_algoritmo_normalizacion.png (20 configuraciones)
+
+=================================================================
+  2. BOXPLOT — RECALL POR ALGORITMO
+=================================================================
+  [OK] boxplot_recall_por_algoritmo.png (200 casos)
+
+=================================================================
+  3. MATRIZ DE CONFUSIÓN — PIDD (agregada, mejor configuración)
+=================================================================
+  Config_ID: SVM-MM-SM  ->  VP=205 FP=129 FN=63 VN=371  (N total=768)
+
+=================================================================
+  4. MATRIZ DE CONFUSIÓN — FRANKFURT (validación externa)
+=================================================================
+  VP=578 FP=286 FN=106 VN=1030  (N total=2000)
+
+=================================================================
+  5. RADAR — COMPARACIÓN DE ALGORITMOS (mejor configuración de cada uno)
+=================================================================
+    Regresión Logística: RL-ZS-SM
+    SVM: SVM-MM-SM
+    Random Forest: RF-ZS-SM
+    XGBoost: XGB-ZS-SM
+    LightGBM: LGBM-ZS-SM
+
+=================================================================
+  6. RADAR — SVM: 4 CONDICIONES EXPERIMENTALES
+=================================================================
+    4 condiciones graficadas
+
+=================================================================
+  7. CURVAS ROC + PRECISION-RECALL — MEJOR CONFIGURACIÓN
+=================================================================
+    SVM + MinMax Scaling + SMOTE (intra-fold)
+    AUC interna (media 10 folds) = 0.8305   AUC externa (Frankfurt) = 0.8811
+
+=================================================================
+  8. BARRAS — RANKING DE 20 CONFIGURACIONES POR RECALL
+=================================================================
+    20 configuraciones graficadas
+
+=================================================================
+  9. FOREST PLOT — COEFICIENTES DE LA REGRESIÓN BETA (Fase 7C)
+=================================================================
+    11 coeficientes graficados (excluye Pseudo_R2_McFadden)
+
+=================================================================
+  10. BOXPLOT — RECALL: CON SMOTE VS SIN BALANCEO
+=================================================================
+    Con SMOTE: n=100   Sin balanceo: n=100
+
+=================================================================
+  RESULTADO FINAL
+=================================================================
+  Fase 9 completada.
+
+  Salidas generadas en graficas/fase9_finales/:
+    heatmap_recall_algoritmo_normalizacion.png
+    boxplot_recall_por_algoritmo.png
+    matriz_confusion_pidd.png
+    matriz_confusion_frankfurt.png
+    radar_algoritmos_mejor_config.png
+    radar_svm_condiciones.png
+    roc_pr_mejor_modelo.png
+    ranking_configuraciones_recall.png
+    forest_regresion_beta.png
+    boxplot_recall_balanceo.png
+
+  Reporte    → resumenes/fase9_finales/reporte_fase9.txt
+
+  Puede confirmar 'Fase 9 confirmada, sigue'.
+=================================================================

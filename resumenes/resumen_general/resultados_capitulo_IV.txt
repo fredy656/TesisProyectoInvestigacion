@@ -1,0 +1,81 @@
+===========================================================================
+  RESULTADOS PARA CAPÍTULO IV
+  Tesis: Comparación de algoritmos ML / Diabetes Tipo 2
+  Generado: 2026-07-15 22:23:46
+===========================================================================
+
+4.1 RESULTADOS DESCRIPTIVOS — RANKING DE CONFIGURACIONES
+---------------------------------------------------------------------------
+   1. SVM                    + MinMax Scaling             + SMOTE (intra-fold)     -> Recall=0.7650
+   2. SVM                    + Z-score Standardization    + SMOTE (intra-fold)     -> Recall=0.7422
+   3. Regresión Logística    + Z-score Standardization    + SMOTE (intra-fold)     -> Recall=0.7166
+   4. Regresión Logística    + MinMax Scaling             + SMOTE (intra-fold)     -> Recall=0.7091
+   5. Random Forest          + Z-score Standardization    + SMOTE (intra-fold)     -> Recall=0.6973
+   6. XGBoost                + Z-score Standardization    + SMOTE (intra-fold)     -> Recall=0.6896
+   7. Random Forest          + MinMax Scaling             + SMOTE (intra-fold)     -> Recall=0.6823
+   8. XGBoost                + MinMax Scaling             + SMOTE (intra-fold)     -> Recall=0.6785
+   9. LightGBM               + Z-score Standardization    + SMOTE (intra-fold)     -> Recall=0.6708
+  10. LightGBM               + MinMax Scaling             + SMOTE (intra-fold)     -> Recall=0.6707
+  11. LightGBM               + MinMax Scaling             + Sin balanceo           -> Recall=0.6301
+  12. LightGBM               + Z-score Standardization    + Sin balanceo           -> Recall=0.6296
+  13. Random Forest          + MinMax Scaling             + Sin balanceo           -> Recall=0.6268
+  14. XGBoost                + MinMax Scaling             + Sin balanceo           -> Recall=0.6264
+  15. XGBoost                + Z-score Standardization    + Sin balanceo           -> Recall=0.6264
+  16. Random Forest          + Z-score Standardization    + Sin balanceo           -> Recall=0.6231
+  17. Regresión Logística    + Z-score Standardization    + Sin balanceo           -> Recall=0.5563
+  18. SVM                    + Z-score Standardization    + Sin balanceo           -> Recall=0.5373
+  19. Regresión Logística    + MinMax Scaling             + Sin balanceo           -> Recall=0.5303
+  20. SVM                    + MinMax Scaling             + Sin balanceo           -> Recall=0.5299
+
+  Mejor configuración: SVM + MinMax Scaling + SMOTE (intra-fold) (Recall=0.7650)
+
+4.2 PRUEBA DE HIPÓTESIS — KRUSKAL-WALLIS (Fase 7)
+---------------------------------------------------------------------------
+  MinMax Scaling + SMOTE (intra-fold): H=3.6479, p=0.4558 -> diferencia no significativa entre algoritmos
+  Z-score Standardization + SMOTE (intra-fold): H=2.8050, p=0.5910 -> diferencia no significativa entre algoritmos
+  MinMax Scaling + Sin balanceo: H=11.5030, p=0.0215 -> diferencia significativa entre algoritmos
+  Z-score Standardization + Sin balanceo: H=7.5882, p=0.1079 -> diferencia no significativa entre algoritmos
+
+4.2b PRUEBA DE HIPÓTESIS — FRIEDMAN, folds pareados (Fase 7, complementaria)
+---------------------------------------------------------------------------
+  MinMax Scaling + Sin balanceo: chi²=10.9011, p=0.0277 -> diferencia significativa entre algoritmos
+  MinMax Scaling + SMOTE (intra-fold): chi²=11.4889, p=0.0216 -> diferencia significativa entre algoritmos
+  Z-score Standardization + Sin balanceo: chi²=10.4468, p=0.0335 -> diferencia significativa entre algoritmos
+  Z-score Standardization + SMOTE (intra-fold): chi²=10.5745, p=0.0318 -> diferencia significativa entre algoritmos
+  Significativo en 4/4 condiciones (vs. 1/4 con Kruskal-Wallis)
+  Pares significativos (Nemenyi post hoc):
+    MinMax Scaling + SMOTE (intra-fold): SVM vs XGBoost (p=0.0460)
+    Z-score Standardization + SMOTE (intra-fold): LightGBM vs SVM (p=0.0377)
+
+4.3 ANÁLISIS EXPLORATORIO DE CONDICIONES DE CONTROL (Fase 7B)
+---------------------------------------------------------------------------
+  MinMax Scaling (SMOTE) vs Z-score Standardization (SMOTE) (Wilcoxon signed-rank): W=347.00, p=0.945710, r=-0.0112 (Tamaño del efecto: insignificante (< 0.10))
+  Con SMOTE (FASE5) vs Sin SMOTE (FASE6) (Mann-Whitney U): U=7753.00, p=0.000000, r=-0.5506 (Tamaño del efecto: grande (~0.50 o más))
+
+4.4 REGRESIÓN BETA — MODELO CONJUNTO CON INTERACCIONES (Fase 7C)
+---------------------------------------------------------------------------
+  Modelo: Recall ~ Algoritmo + Normalización + Balanceo + Algoritmo:Balanceo (200 casos)
+  Pseudo R² (McFadden) = 0.3345
+  const                                              coef=  0.9402  EE= 0.1049  z=  8.961  p=0.0000 *SIGNIFICATIVO*
+  Algoritmo_SVM                                      coef=  0.2108  EE= 0.1452  z=  1.452  p=0.1464
+  Algoritmo_Random Forest                            coef= -0.1611  EE= 0.1398  z= -1.152  p=0.2493
+  Algoritmo_XGBoost                                  coef= -0.1688  EE= 0.1398  z= -1.208  p=0.2271
+  Algoritmo_LightGBM                                 coef= -0.2348  EE= 0.1390  z= -1.689  p=0.0913
+  Normalizacion_Z-score Standardization              coef=  0.0105  EE= 0.0606  z=  0.173  p=0.8628
+  Balanceo_Sin balanceo                              coef= -0.7694  EE= 0.1357  z= -5.669  p=0.0000 *SIGNIFICATIVO*
+  Algoritmo_SVM:Balanceo_Sin balanceo                coef= -0.2559  EE= 0.1943  z= -1.317  p=0.1878
+  Algoritmo_Random Forest:Balanceo_Sin balanceo      coef=  0.4891  EE= 0.1915  z=  2.554  p=0.0107 *SIGNIFICATIVO*
+  Algoritmo_XGBoost:Balanceo_Sin balanceo            coef=  0.5182  EE= 0.1916  z=  2.705  p=0.0068 *SIGNIFICATIVO*
+  Algoritmo_LightGBM:Balanceo_Sin balanceo           coef=  0.5808  EE= 0.1910  z=  3.040  p=0.0024 *SIGNIFICATIVO*
+
+  Interacción Algoritmo:Balanceo significativa para: Random Forest, XGBoost, LightGBM -> el efecto de SMOTE depende del algoritmo usado.
+
+4.5 VALIDACIÓN EXTERNA (Fase 8)
+---------------------------------------------------------------------------
+  Configuración: SVM + MinMax Scaling + SMOTE (intra-fold)
+  Recall (validación cruzada, PIDD): 0.7650
+  Recall (validación externa, Frankfurt): 0.8450
+  Accuracy=0.8040  F1=0.7468  AUC-ROC=0.8811
+  Matriz de confusión: VP=578 FP=286 FN=106 VN=1030 (N=2000)
+
+===========================================================================

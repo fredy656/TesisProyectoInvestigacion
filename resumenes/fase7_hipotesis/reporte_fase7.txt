@@ -1,0 +1,232 @@
+=================================================================
+  REPORTE FASE 7 — PRUEBA DE HIPÓTESIS PRINCIPAL (método corregido)
+  Tesis: Comparación de algoritmos ML / Diabetes Tipo 2
+  Investigador: Fredy Edgardo Castellon Osorto
+  Fecha y hora: 2026-07-15 07:11:59
+  Alfa = 0.05 en todas las pruebas (salvo Bonferroni post hoc)
+
+  MÉTODO: 4 análisis de Kruskal-Wallis INDEPENDIENTES, uno por
+  cada combinación real Normalización x Balanceo. Cada uno usa
+  datos CRUDOS de registro_experimental (5 algoritmos x 10 folds
+  = 50 observaciones, n=10 por grupo) -- SIN promediar ni mezclar
+  ninguna condición experimental entre sí.
+=================================================================
+
+=================================================================
+  ANÁLISIS — MinMax Scaling + Con SMOTE (Run_ID=FASE5)
+=================================================================
+  LightGBM              : [0.8519, 0.7037, 0.5556, 0.6667, 0.7407, 0.6667, 0.7037, 0.7407, 0.6154, 0.4615]  (n=10)
+  Random Forest         : [0.7778, 0.6667, 0.5926, 0.7407, 0.7037, 0.6667, 0.7037, 0.7407, 0.6923, 0.5385]  (n=10)
+  Regresión Logística   : [0.7407, 0.6667, 0.5926, 0.8148, 0.7407, 0.7407, 0.5926, 0.7407, 0.9231, 0.5385]  (n=10)
+  SVM                   : [0.963, 0.7778, 0.6667, 0.7778, 0.6296, 0.7037, 0.7407, 0.8519, 0.8846, 0.6538]  (n=10)
+  XGBoost               : [0.8148, 0.6667, 0.5556, 0.7037, 0.6667, 0.6667, 0.7037, 0.8148, 0.7692, 0.4231]  (n=10)
+
+  --- 1.1 Shapiro-Wilk (normalidad por algoritmo) ---
+    LightGBM              : W=0.9624  p=0.8127  -> Distribución normal
+    Random Forest         : W=0.9270  p=0.4186  -> Distribución normal
+    Regresión Logística   : W=0.9406  p=0.5600  -> Distribución normal
+    SVM                   : W=0.9500  p=0.6691  -> Distribución normal
+    XGBoost               : W=0.8967  p=0.2013  -> Distribución normal
+
+  --- 1.2 Kruskal-Wallis (diferencia entre los 5 algoritmos) ---
+    H = 3.6479   p-valor = 0.455750   alfa = 0.05
+    Resultado: NO se rechaza H0 -- sin diferencia significativa.
+
+  --- 1.3 Epsilon-cuadrado (tamaño del efecto) ---
+    ε² = 0.0744  ->  tamaño del efecto: mediano (~0.06)
+
+  --- 1.4 Mann-Whitney U post hoc (Bonferroni) ---
+    Kruskal-Wallis NO significativo -> no se ejecuta el post hoc.
+
+  --- 1.5 Prueba de Friedman (folds pareados, Demšar 2006) ---
+    chi² = 11.4889   p-valor = 0.021586   alfa = 0.05
+    Resultado: Se RECHAZA H0 -- diferencia significativa entre algoritmos (folds pareados).
+
+  --- 1.6 Nemenyi post hoc (solo si Friedman fue significativo) ---
+    LightGBM               vs Random Forest          | p=0.9999  -> Sin diferencia significativa
+    LightGBM               vs Regresión Logística    | p=0.8267  -> Sin diferencia significativa
+    LightGBM               vs SVM                    | p=0.0808  -> Sin diferencia significativa
+    LightGBM               vs XGBoost                | p=0.9996  -> Sin diferencia significativa
+    Random Forest          vs Regresión Logística    | p=0.8896  -> Sin diferencia significativa
+    Random Forest          vs SVM                    | p=0.1141  -> Sin diferencia significativa
+    Random Forest          vs XGBoost                | p=0.9967  -> Sin diferencia significativa
+    Regresión Logística    vs SVM                    | p=0.5723  -> Sin diferencia significativa
+    Regresión Logística    vs XGBoost                | p=0.7080  -> Sin diferencia significativa
+    SVM                    vs XGBoost                | p=0.0460  -> Diferencia significativa
+
+=================================================================
+  ANÁLISIS — Z-score Standardization + Con SMOTE (Run_ID=FASE5)
+=================================================================
+  LightGBM              : [0.7778, 0.6667, 0.5926, 0.7778, 0.7407, 0.6667, 0.6296, 0.7407, 0.6923, 0.4231]  (n=10)
+  Random Forest         : [0.8148, 0.7407, 0.5556, 0.7407, 0.7407, 0.7037, 0.6296, 0.7778, 0.7308, 0.5385]  (n=10)
+  Regresión Logística   : [0.6667, 0.7037, 0.6667, 0.7778, 0.7778, 0.7778, 0.5556, 0.7778, 0.9231, 0.5385]  (n=10)
+  SVM                   : [0.8889, 0.7778, 0.7037, 0.7407, 0.6667, 0.7037, 0.7407, 0.8148, 0.8077, 0.5769]  (n=10)
+  XGBoost               : [0.8519, 0.7407, 0.5185, 0.7037, 0.7778, 0.6667, 0.7037, 0.7407, 0.6923, 0.5]  (n=10)
+
+  --- 1.1 Shapiro-Wilk (normalidad por algoritmo) ---
+    LightGBM              : W=0.8698  p=0.0995  -> Distribución normal
+    Random Forest         : W=0.8806  p=0.1327  -> Distribución normal
+    Regresión Logística   : W=0.9274  p=0.4231  -> Distribución normal
+    SVM                   : W=0.9824  p=0.9766  -> Distribución normal
+    XGBoost               : W=0.9051  p=0.2487  -> Distribución normal
+
+  --- 1.2 Kruskal-Wallis (diferencia entre los 5 algoritmos) ---
+    H = 2.8050   p-valor = 0.590967   alfa = 0.05
+    Resultado: NO se rechaza H0 -- sin diferencia significativa.
+
+  --- 1.3 Epsilon-cuadrado (tamaño del efecto) ---
+    ε² = 0.0572  ->  tamaño del efecto: pequeño (~0.01)
+
+  --- 1.4 Mann-Whitney U post hoc (Bonferroni) ---
+    Kruskal-Wallis NO significativo -> no se ejecuta el post hoc.
+
+  --- 1.5 Prueba de Friedman (folds pareados, Demšar 2006) ---
+    chi² = 10.5745   p-valor = 0.031787   alfa = 0.05
+    Resultado: Se RECHAZA H0 -- diferencia significativa entre algoritmos (folds pareados).
+
+  --- 1.6 Nemenyi post hoc (solo si Friedman fue significativo) ---
+    LightGBM               vs Random Forest          | p=0.7502  -> Sin diferencia significativa
+    LightGBM               vs Regresión Logística    | p=0.3513  -> Sin diferencia significativa
+    LightGBM               vs SVM                    | p=0.0377  -> Diferencia significativa
+    LightGBM               vs XGBoost                | p=0.9879  -> Sin diferencia significativa
+    Random Forest          vs Regresión Logística    | p=0.9692  -> Sin diferencia significativa
+    Random Forest          vs SVM                    | p=0.4804  -> Sin diferencia significativa
+    Random Forest          vs XGBoost                | p=0.9550  -> Sin diferencia significativa
+    Regresión Logística    vs SVM                    | p=0.8600  -> Sin diferencia significativa
+    Regresión Logística    vs XGBoost                | p=0.6639  -> Sin diferencia significativa
+    SVM                    vs XGBoost                | p=0.1343  -> Sin diferencia significativa
+
+=================================================================
+  ANÁLISIS — MinMax Scaling + Sin SMOTE (Run_ID=FASE6)
+=================================================================
+  LightGBM              : [0.6667, 0.5926, 0.5185, 0.7037, 0.7037, 0.5926, 0.6667, 0.7407, 0.6154, 0.5]  (n=10)
+  Random Forest         : [0.7037, 0.6296, 0.5185, 0.7037, 0.7037, 0.5185, 0.5556, 0.7037, 0.7308, 0.5]  (n=10)
+  Regresión Logística   : [0.5185, 0.4815, 0.5556, 0.5185, 0.4815, 0.5185, 0.4815, 0.5556, 0.7308, 0.4615]  (n=10)
+  SVM                   : [0.5926, 0.4074, 0.5185, 0.5926, 0.4815, 0.5926, 0.4444, 0.5926, 0.5769, 0.5]  (n=10)
+  XGBoost               : [0.7407, 0.5926, 0.4815, 0.6667, 0.7778, 0.5926, 0.5185, 0.7778, 0.6923, 0.4231]  (n=10)
+
+  --- 1.1 Shapiro-Wilk (normalidad por algoritmo) ---
+    LightGBM              : W=0.9415  p=0.5694  -> Distribución normal
+    Random Forest         : W=0.8170  p=0.0233  -> Distribución NO normal
+    Regresión Logística   : W=0.7387  p=0.0026  -> Distribución NO normal
+    SVM                   : W=0.8499  p=0.0579  -> Distribución normal
+    XGBoost               : W=0.9379  p=0.5294  -> Distribución normal
+
+  --- 1.2 Kruskal-Wallis (diferencia entre los 5 algoritmos) ---
+    H = 11.5030   p-valor = 0.021456   alfa = 0.05
+    Resultado: Se RECHAZA H0 -- diferencia significativa entre algoritmos.
+
+  --- 1.3 Epsilon-cuadrado (tamaño del efecto) ---
+    ε² = 0.2348  ->  tamaño del efecto: grande (~0.14 o más)
+
+  --- 1.4 Mann-Whitney U post hoc (Bonferroni) ---
+    Kruskal-Wallis significativo -> 10 comparaciones. Alfa ajustado = 0.05/10 = 0.0050
+    LightGBM               vs Random Forest          | U=   48.50  p=0.9388  -> Sin diferencia significativa
+      -> r biserial por rangos = 0.0300  (insignificante (< 0.10))
+    LightGBM               vs Regresión Logística    | U=   82.50  p=0.0149  -> Sin diferencia significativa
+      -> r biserial por rangos = -0.6500  (grande (~0.50 o más))
+    LightGBM               vs SVM                    | U=   84.00  p=0.0102  -> Sin diferencia significativa
+      -> r biserial por rangos = -0.6800  (grande (~0.50 o más))
+    LightGBM               vs XGBoost                | U=   50.00  p=1.0000  -> Sin diferencia significativa
+      -> r biserial por rangos = 0.0000  (insignificante (< 0.10))
+    Random Forest          vs Regresión Logística    | U=   77.50  p=0.0383  -> Sin diferencia significativa
+      -> r biserial por rangos = -0.5500  (grande (~0.50 o más))
+    Random Forest          vs SVM                    | U=   77.50  p=0.0394  -> Sin diferencia significativa
+      -> r biserial por rangos = -0.5500  (grande (~0.50 o más))
+    Random Forest          vs XGBoost                | U=   50.00  p=1.0000  -> Sin diferencia significativa
+      -> r biserial por rangos = 0.0000  (insignificante (< 0.10))
+    Regresión Logística    vs SVM                    | U=   43.00  p=0.6191  -> Sin diferencia significativa
+      -> r biserial por rangos = 0.1400  (pequeño (~0.10))
+    Regresión Logística    vs XGBoost                | U=   26.00  p=0.0731  -> Sin diferencia significativa
+      -> r biserial por rangos = 0.4800  (mediano (~0.30))
+    SVM                    vs XGBoost                | U=   26.00  p=0.0715  -> Sin diferencia significativa
+      -> r biserial por rangos = 0.4800  (mediano (~0.30))
+
+  --- 1.5 Prueba de Friedman (folds pareados, Demšar 2006) ---
+    chi² = 10.9011   p-valor = 0.027698   alfa = 0.05
+    Resultado: Se RECHAZA H0 -- diferencia significativa entre algoritmos (folds pareados).
+
+  --- 1.6 Nemenyi post hoc (solo si Friedman fue significativo) ---
+    LightGBM               vs Random Forest          | p=1.0000  -> Sin diferencia significativa
+    LightGBM               vs Regresión Logística    | p=0.2109  -> Sin diferencia significativa
+    LightGBM               vs SVM                    | p=0.2109  -> Sin diferencia significativa
+    LightGBM               vs XGBoost                | p=0.9932  -> Sin diferencia significativa
+    Random Forest          vs Regresión Logística    | p=0.1826  -> Sin diferencia significativa
+    Random Forest          vs SVM                    | p=0.1826  -> Sin diferencia significativa
+    Random Forest          vs XGBoost                | p=0.9879  -> Sin diferencia significativa
+    Regresión Logística    vs SVM                    | p=1.0000  -> Sin diferencia significativa
+    Regresión Logística    vs XGBoost                | p=0.4357  -> Sin diferencia significativa
+    SVM                    vs XGBoost                | p=0.4357  -> Sin diferencia significativa
+
+=================================================================
+  ANÁLISIS — Z-score Standardization + Sin SMOTE (Run_ID=FASE6)
+=================================================================
+  LightGBM              : [0.7037, 0.6296, 0.5556, 0.6667, 0.7037, 0.7037, 0.5926, 0.7407, 0.5769, 0.4231]  (n=10)
+  Random Forest         : [0.7037, 0.6296, 0.5185, 0.7037, 0.7037, 0.5185, 0.5556, 0.6667, 0.7308, 0.5]  (n=10)
+  Regresión Logística   : [0.5556, 0.5556, 0.5556, 0.5185, 0.5185, 0.5926, 0.4815, 0.5926, 0.7692, 0.4231]  (n=10)
+  SVM                   : [0.6296, 0.4444, 0.5185, 0.6296, 0.5185, 0.5556, 0.4444, 0.5556, 0.6154, 0.4615]  (n=10)
+  XGBoost               : [0.7407, 0.5926, 0.4815, 0.6667, 0.7778, 0.5926, 0.5185, 0.7778, 0.6923, 0.4231]  (n=10)
+
+  --- 1.1 Shapiro-Wilk (normalidad por algoritmo) ---
+    LightGBM              : W=0.9055  p=0.2512  -> Distribución normal
+    Random Forest         : W=0.8558  p=0.0680  -> Distribución normal
+    Regresión Logística   : W=0.8806  p=0.1327  -> Distribución normal
+    SVM                   : W=0.8948  p=0.1919  -> Distribución normal
+    XGBoost               : W=0.9379  p=0.5294  -> Distribución normal
+
+  --- 1.2 Kruskal-Wallis (diferencia entre los 5 algoritmos) ---
+    H = 7.5882   p-valor = 0.107884   alfa = 0.05
+    Resultado: NO se rechaza H0 -- sin diferencia significativa.
+
+  --- 1.3 Epsilon-cuadrado (tamaño del efecto) ---
+    ε² = 0.1549  ->  tamaño del efecto: grande (~0.14 o más)
+
+  --- 1.4 Mann-Whitney U post hoc (Bonferroni) ---
+    Kruskal-Wallis NO significativo -> no se ejecuta el post hoc.
+
+  --- 1.5 Prueba de Friedman (folds pareados, Demšar 2006) ---
+    chi² = 10.4468   p-valor = 0.033538   alfa = 0.05
+    Resultado: Se RECHAZA H0 -- diferencia significativa entre algoritmos (folds pareados).
+
+  --- 1.6 Nemenyi post hoc (solo si Friedman fue significativo) ---
+    LightGBM               vs Random Forest          | p=1.0000  -> Sin diferencia significativa
+    LightGBM               vs Regresión Logística    | p=0.4357  -> Sin diferencia significativa
+    LightGBM               vs SVM                    | p=0.0963  -> Sin diferencia significativa
+    LightGBM               vs XGBoost                | p=0.9967  -> Sin diferencia significativa
+    Random Forest          vs Regresión Logística    | p=0.4804  -> Sin diferencia significativa
+    Random Forest          vs SVM                    | p=0.1141  -> Sin diferencia significativa
+    Random Forest          vs XGBoost                | p=0.9986  -> Sin diferencia significativa
+    Regresión Logística    vs SVM                    | p=0.9371  -> Sin diferencia significativa
+    Regresión Logística    vs XGBoost                | p=0.6639  -> Sin diferencia significativa
+    SVM                    vs XGBoost                | p=0.2109  -> Sin diferencia significativa
+
+=================================================================
+  SÍNTESIS — COMPARACIÓN DE LOS 4 ANÁLISIS
+=================================================================
+  La diferencia entre algoritmos (Kruskal-Wallis) fue significativa en 1 de las 4 condiciones evaluadas:
+    MinMax Scaling + Con SMOTE             -> H=3.6479  p=0.4558  (no significativo)  ε²=0.0744 [mediano (~0.06)]
+    Z-score Standardization + Con SMOTE    -> H=2.8050  p=0.5910  (no significativo)  ε²=0.0572 [pequeño (~0.01)]
+    MinMax Scaling + Sin SMOTE             -> H=11.5030  p=0.0215  (SIGNIFICATIVO)  ε²=0.2348 [grande (~0.14 o más)]
+    Z-score Standardization + Sin SMOTE    -> H=7.5882  p=0.1079  (no significativo)  ε²=0.1549 [grande (~0.14 o más)]
+
+=================================================================
+  GRÁFICAS
+=================================================================
+  [OK] C:\Users\DELL\Desktop\TesisProyectoInvestigacion\graficas\fase7_estadistico/g1_boxplot_recall_4analisis.png
+  [OK] C:\Users\DELL\Desktop\TesisProyectoInvestigacion\graficas\fase7_estadistico/g2_tamano_efecto_comparativo.png
+
+=================================================================
+  RESULTADO FINAL
+=================================================================
+  Fase 7 (método corregido) completada.
+
+  Salidas generadas:
+    MySQL      → resultados_estadisticos (Fase='7', 4 análisis x (5 Shapiro-Wilk + 1 Kruskal-Wallis + 1 ε² + 1 Friedman + Mann-Whitney/biserial post hoc + Nemenyi, según aplique en cada análisis))
+    CSV        → resultados/csv/resultados_estadisticos.csv
+    Gráficas   → graficas/fase7_estadistico/
+    Reporte    → resumenes/fase7_hipotesis/reporte_fase7.txt
+
+  Fase 7B (Mann-Whitney exploratorio) NO fue tocada -- sigue vigente tal como está.
+
+  Puede confirmar 'Fase 7 confirmada, sigue'.
+=================================================================

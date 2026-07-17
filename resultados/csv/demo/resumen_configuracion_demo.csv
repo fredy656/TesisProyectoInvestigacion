@@ -1,0 +1,3 @@
+Config_ID,Algoritmo,Normalizacion,Balanceo,Recall_Promedio,Recall_DesvEst,Recall_Calificacion,Accuracy_Promedio,Accuracy_DesvEst,Accuracy_Calificacion,F1_Promedio,F1_DesvEst,F1_Calificacion,AUC_ROC_Promedio,AUC_ROC_DesvEst,AUC_ROC_Calificacion,Ultima_Actualizacion
+RL-MM-SM,Regresión Logística,MinMax Scaling,SMOTE (intra-fold),0.7091,0.1150,Desempeño aceptable,0.7525,0.0611,Desempeño aceptable,0.6659,0.0860,Desempeño pobre,0.8382,0.0483,Discriminación excelente,2026-07-11 12:30:10
+XGB-MM-SM,XGBoost,MinMax Scaling,SMOTE (intra-fold),0.6785,0.1190,Desempeño pobre,0.7434,0.0483,Desempeño aceptable,0.6453,0.0835,Desempeño pobre,0.7993,0.0497,Discriminación aceptable,2026-07-11 12:30:12

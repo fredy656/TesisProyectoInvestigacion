@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Archivos temporales de Word (bloqueo al tener el documento abierto)
+resultados/fichas_word/~$*.docx
+
+# Configuración local de Claude Code (rutas absolutas de esta máquina)
+.claude/
+
+# Sistema operativo
+Thumbs.db
+.DS_Store

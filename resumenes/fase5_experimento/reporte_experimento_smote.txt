@@ -1,0 +1,174 @@
+=================================================================
+  REPORTE FASE 5 — EXPERIMENTO PRINCIPAL CON SMOTE
+  Tesis: Comparación de algoritmos ML / Diabetes Tipo 2
+  Investigador: Fredy Edgardo Castellon Osorto
+  Fecha y hora: 2026-07-11 00:53:01
+  Configuración: 5 algoritmos x 2 normalizaciones x 10 folds x SMOTE (intra-fold) = 100 casos
+=================================================================
+
+=================================================================
+  1. CARGANDO DATASET PIDD
+=================================================================
+  [OK] 768 muestras × 8 características
+  [OK] Clases → 0: 500  1: 268
+
+=================================================================
+  2. EJECUTANDO EXPERIMENTO — 1 CORRIDA POR ALGORITMO
+=================================================================
+
+  --- Regresión Logística → FRE_RL.docx ---
+  [Regresión Logística] [1/2] Regresión Logística + MinMax Scaling + SMOTE (intra-fold) (Config_ID=RL-MM-SM)
+  [Regresión Logística]     Fold 1/10 -> Recall=0.7407 F1=0.6557 AUC=0.8370 Caso_ID=1
+  [Regresión Logística]     Fold 2/10 -> Recall=0.6667 F1=0.6316 AUC=0.8148 Caso_ID=2
+  [Regresión Logística]     Fold 3/10 -> Recall=0.5926 F1=0.6038 AUC=0.7948 Caso_ID=3
+  [Regresión Logística]     Fold 4/10 -> Recall=0.8148 F1=0.8462 AUC=0.9259 Caso_ID=4
+  [Regresión Logística]     Fold 5/10 -> Recall=0.7407 F1=0.6780 AUC=0.8341 Caso_ID=5
+  [Regresión Logística]     Fold 6/10 -> Recall=0.7407 F1=0.7143 AUC=0.8785 Caso_ID=6
+  [Regresión Logística]     Fold 7/10 -> Recall=0.5926 F1=0.6154 AUC=0.8341 Caso_ID=7
+  [Regresión Logística]     Fold 8/10 -> Recall=0.7407 F1=0.6897 AUC=0.8393 Caso_ID=8
+  [Regresión Logística]     Fold 9/10 -> Recall=0.9231 F1=0.7059 AUC=0.8746 Caso_ID=9
+  [Regresión Logística]     Fold 10/10 -> Recall=0.5385 F1=0.5185 AUC=0.7492 Caso_ID=10
+  [Regresión Logística] [2/2] Regresión Logística + Z-score Standardization + SMOTE (intra-fold) (Config_ID=RL-ZS-SM)
+  [Regresión Logística]     Fold 1/10 -> Recall=0.6667 F1=0.5902 AUC=0.8252 Caso_ID=11
+  [Regresión Logística]     Fold 2/10 -> Recall=0.7037 F1=0.6786 AUC=0.8207 Caso_ID=12
+  [Regresión Logística]     Fold 3/10 -> Recall=0.6667 F1=0.6429 AUC=0.8059 Caso_ID=13
+  [Regresión Logística]     Fold 4/10 -> Recall=0.7778 F1=0.8400 AUC=0.9237 Caso_ID=14
+  [Regresión Logística]     Fold 5/10 -> Recall=0.7778 F1=0.7368 AUC=0.8267 Caso_ID=15
+  [Regresión Logística]     Fold 6/10 -> Recall=0.7778 F1=0.7368 AUC=0.8763 Caso_ID=16
+  [Regresión Logística]     Fold 7/10 -> Recall=0.5556 F1=0.6000 AUC=0.8230 Caso_ID=17
+  [Regresión Logística]     Fold 8/10 -> Recall=0.7778 F1=0.7000 AUC=0.8504 Caso_ID=18
+  [Regresión Logística]     Fold 9/10 -> Recall=0.9231 F1=0.7059 AUC=0.8815 Caso_ID=19
+  [Regresión Logística]     Fold 10/10 -> Recall=0.5385 F1=0.5283 AUC=0.7392 Caso_ID=20
+  [OK] Regresión Logística: 20 casos — Recall promedio=0.7128 — 4.6s
+
+  --- SVM → FRE_SVM.docx ---
+  [SVM] [1/2] SVM + MinMax Scaling + SMOTE (intra-fold) (Config_ID=SVM-MM-SM)
+  [SVM]     Fold 1/10 -> Recall=0.9630 F1=0.7123 AUC=0.8452 Caso_ID=21
+  [SVM]     Fold 2/10 -> Recall=0.7778 F1=0.7119 AUC=0.8541 Caso_ID=22
+  [SVM]     Fold 3/10 -> Recall=0.6667 F1=0.6207 AUC=0.7919 Caso_ID=23
+  [SVM]     Fold 4/10 -> Recall=0.7778 F1=0.7778 AUC=0.9170 Caso_ID=24
+  [SVM]     Fold 5/10 -> Recall=0.6296 F1=0.5965 AUC=0.7867 Caso_ID=25
+  [SVM]     Fold 6/10 -> Recall=0.7037 F1=0.6667 AUC=0.8222 Caso_ID=26
+  [SVM]     Fold 7/10 -> Recall=0.7407 F1=0.7143 AUC=0.8459 Caso_ID=27
+  [SVM]     Fold 8/10 -> Recall=0.8519 F1=0.7419 AUC=0.8504 Caso_ID=28
+  [SVM]     Fold 9/10 -> Recall=0.8846 F1=0.6765 AUC=0.8231 Caso_ID=29
+  [SVM]     Fold 10/10 -> Recall=0.6538 F1=0.5862 AUC=0.7577 Caso_ID=30
+  [SVM] [2/2] SVM + Z-score Standardization + SMOTE (intra-fold) (Config_ID=SVM-ZS-SM)
+  [SVM]     Fold 1/10 -> Recall=0.8889 F1=0.7164 AUC=0.8419 Caso_ID=31
+  [SVM]     Fold 2/10 -> Recall=0.7778 F1=0.7241 AUC=0.8630 Caso_ID=32
+  [SVM]     Fold 3/10 -> Recall=0.7037 F1=0.6333 AUC=0.7741 Caso_ID=33
+  [SVM]     Fold 4/10 -> Recall=0.7407 F1=0.7692 AUC=0.9007 Caso_ID=34
+  [SVM]     Fold 5/10 -> Recall=0.6667 F1=0.6000 AUC=0.7904 Caso_ID=35
+  [SVM]     Fold 6/10 -> Recall=0.7037 F1=0.6667 AUC=0.8200 Caso_ID=36
+  [SVM]     Fold 7/10 -> Recall=0.7407 F1=0.7143 AUC=0.8289 Caso_ID=37
+  [SVM]     Fold 8/10 -> Recall=0.8148 F1=0.7097 AUC=0.8533 Caso_ID=38
+  [SVM]     Fold 9/10 -> Recall=0.8077 F1=0.6885 AUC=0.8285 Caso_ID=39
+  [SVM]     Fold 10/10 -> Recall=0.5769 F1=0.5357 AUC=0.7654 Caso_ID=40
+  [OK] SVM: 20 casos — Recall promedio=0.7536 — 11.3s
+
+  --- Random Forest → FRE_RF.docx ---
+  [Random Forest] [1/2] Random Forest + MinMax Scaling + SMOTE (intra-fold) (Config_ID=RF-MM-SM)
+  [Random Forest]     Fold 1/10 -> Recall=0.7778 F1=0.7000 AUC=0.8533 Caso_ID=41
+  [Random Forest]     Fold 2/10 -> Recall=0.6667 F1=0.6667 AUC=0.8378 Caso_ID=42
+  [Random Forest]     Fold 3/10 -> Recall=0.5926 F1=0.5926 AUC=0.7685 Caso_ID=43
+  [Random Forest]     Fold 4/10 -> Recall=0.7407 F1=0.7547 AUC=0.8956 Caso_ID=44
+  [Random Forest]     Fold 5/10 -> Recall=0.7037 F1=0.6909 AUC=0.8319 Caso_ID=45
+  [Random Forest]     Fold 6/10 -> Recall=0.6667 F1=0.6429 AUC=0.8270 Caso_ID=46
+  [Random Forest]     Fold 7/10 -> Recall=0.7037 F1=0.7037 AUC=0.8374 Caso_ID=47
+  [Random Forest]     Fold 8/10 -> Recall=0.7407 F1=0.6897 AUC=0.8174 Caso_ID=48
+  [Random Forest]     Fold 9/10 -> Recall=0.6923 F1=0.6102 AUC=0.7977 Caso_ID=49
+  [Random Forest]     Fold 10/10 -> Recall=0.5385 F1=0.5714 AUC=0.7342 Caso_ID=50
+  [Random Forest] [2/2] Random Forest + Z-score Standardization + SMOTE (intra-fold) (Config_ID=RF-ZS-SM)
+  [Random Forest]     Fold 1/10 -> Recall=0.8148 F1=0.6875 AUC=0.8441 Caso_ID=51
+  [Random Forest]     Fold 2/10 -> Recall=0.7407 F1=0.7407 AUC=0.8296 Caso_ID=52
+  [Random Forest]     Fold 3/10 -> Recall=0.5556 F1=0.5556 AUC=0.7774 Caso_ID=53
+  [Random Forest]     Fold 4/10 -> Recall=0.7407 F1=0.7692 AUC=0.8893 Caso_ID=54
+  [Random Forest]     Fold 5/10 -> Recall=0.7407 F1=0.7273 AUC=0.8374 Caso_ID=55
+  [Random Forest]     Fold 6/10 -> Recall=0.7037 F1=0.6552 AUC=0.8363 Caso_ID=56
+  [Random Forest]     Fold 7/10 -> Recall=0.6296 F1=0.6538 AUC=0.8285 Caso_ID=57
+  [Random Forest]     Fold 8/10 -> Recall=0.7778 F1=0.7241 AUC=0.8374 Caso_ID=58
+  [Random Forest]     Fold 9/10 -> Recall=0.7308 F1=0.6441 AUC=0.7958 Caso_ID=59
+  [Random Forest]     Fold 10/10 -> Recall=0.5385 F1=0.5490 AUC=0.7519 Caso_ID=60
+  [OK] Random Forest: 20 casos — Recall promedio=0.6898 — 18.7s
+
+  --- XGBoost → FRE_XGBoost.docx ---
+  [XGBoost] [1/2] XGBoost + MinMax Scaling + SMOTE (intra-fold) (Config_ID=XGB-MM-SM)
+  [XGBoost]     Fold 1/10 -> Recall=0.8148 F1=0.6875 AUC=0.8311 Caso_ID=61
+  [XGBoost]     Fold 2/10 -> Recall=0.6667 F1=0.6792 AUC=0.8052 Caso_ID=62
+  [XGBoost]     Fold 3/10 -> Recall=0.5556 F1=0.5882 AUC=0.7733 Caso_ID=63
+  [XGBoost]     Fold 4/10 -> Recall=0.7037 F1=0.7170 AUC=0.8778 Caso_ID=64
+  [XGBoost]     Fold 5/10 -> Recall=0.6667 F1=0.6429 AUC=0.8119 Caso_ID=65
+  [XGBoost]     Fold 6/10 -> Recall=0.6667 F1=0.6207 AUC=0.8252 Caso_ID=66
+  [XGBoost]     Fold 7/10 -> Recall=0.7037 F1=0.6333 AUC=0.7570 Caso_ID=67
+  [XGBoost]     Fold 8/10 -> Recall=0.8148 F1=0.7458 AUC=0.8207 Caso_ID=68
+  [XGBoost]     Fold 9/10 -> Recall=0.7692 F1=0.6897 AUC=0.7977 Caso_ID=69
+  [XGBoost]     Fold 10/10 -> Recall=0.4231 F1=0.4490 AUC=0.6931 Caso_ID=70
+  [XGBoost] [2/2] XGBoost + Z-score Standardization + SMOTE (intra-fold) (Config_ID=XGB-ZS-SM)
+  [XGBoost]     Fold 1/10 -> Recall=0.8519 F1=0.7188 AUC=0.8422 Caso_ID=71
+  [XGBoost]     Fold 2/10 -> Recall=0.7407 F1=0.7143 AUC=0.8281 Caso_ID=72
+  [XGBoost]     Fold 3/10 -> Recall=0.5185 F1=0.5385 AUC=0.7652 Caso_ID=73
+  [XGBoost]     Fold 4/10 -> Recall=0.7037 F1=0.7308 AUC=0.8844 Caso_ID=74
+  [XGBoost]     Fold 5/10 -> Recall=0.7778 F1=0.7241 AUC=0.8385 Caso_ID=75
+  [XGBoost]     Fold 6/10 -> Recall=0.6667 F1=0.6429 AUC=0.8319 Caso_ID=76
+  [XGBoost]     Fold 7/10 -> Recall=0.7037 F1=0.6230 AUC=0.7778 Caso_ID=77
+  [XGBoost]     Fold 8/10 -> Recall=0.7407 F1=0.7018 AUC=0.8341 Caso_ID=78
+  [XGBoost]     Fold 9/10 -> Recall=0.6923 F1=0.6102 AUC=0.7846 Caso_ID=79
+  [XGBoost]     Fold 10/10 -> Recall=0.5000 F1=0.5098 AUC=0.6915 Caso_ID=80
+  [OK] XGBoost: 20 casos — Recall promedio=0.6840 — 9.9s
+
+  --- LightGBM → FRE_LightGBM.docx ---
+  [LightGBM] [1/2] LightGBM + MinMax Scaling + SMOTE (intra-fold) (Config_ID=LGBM-MM-SM)
+  [LightGBM]     Fold 1/10 -> Recall=0.8519 F1=0.7302 AUC=0.8274 Caso_ID=81
+  [LightGBM]     Fold 2/10 -> Recall=0.7037 F1=0.7037 AUC=0.8133 Caso_ID=82
+  [LightGBM]     Fold 3/10 -> Recall=0.5556 F1=0.5769 AUC=0.7711 Caso_ID=83
+  [LightGBM]     Fold 4/10 -> Recall=0.6667 F1=0.6923 AUC=0.8852 Caso_ID=84
+  [LightGBM]     Fold 5/10 -> Recall=0.7407 F1=0.7143 AUC=0.8556 Caso_ID=85
+  [LightGBM]     Fold 6/10 -> Recall=0.6667 F1=0.6545 AUC=0.8430 Caso_ID=86
+  [LightGBM]     Fold 7/10 -> Recall=0.7037 F1=0.6552 AUC=0.8037 Caso_ID=87
+  [LightGBM]     Fold 8/10 -> Recall=0.7407 F1=0.7018 AUC=0.8037 Caso_ID=88
+  [LightGBM]     Fold 9/10 -> Recall=0.6154 F1=0.6038 AUC=0.7723 Caso_ID=89
+  [LightGBM]     Fold 10/10 -> Recall=0.4615 F1=0.4898 AUC=0.7308 Caso_ID=90
+  [LightGBM] [2/2] LightGBM + Z-score Standardization + SMOTE (intra-fold) (Config_ID=LGBM-ZS-SM)
+  [LightGBM]     Fold 1/10 -> Recall=0.7778 F1=0.7000 AUC=0.8459 Caso_ID=91
+  [LightGBM]     Fold 2/10 -> Recall=0.6667 F1=0.6667 AUC=0.8104 Caso_ID=92
+  [LightGBM]     Fold 3/10 -> Recall=0.5926 F1=0.6038 AUC=0.7704 Caso_ID=93
+  [LightGBM]     Fold 4/10 -> Recall=0.7778 F1=0.7636 AUC=0.8719 Caso_ID=94
+  [LightGBM]     Fold 5/10 -> Recall=0.7407 F1=0.7018 AUC=0.8607 Caso_ID=95
+  [LightGBM]     Fold 6/10 -> Recall=0.6667 F1=0.6667 AUC=0.8422 Caso_ID=96
+  [LightGBM]     Fold 7/10 -> Recall=0.6296 F1=0.6296 AUC=0.7881 Caso_ID=97
+  [LightGBM]     Fold 8/10 -> Recall=0.7407 F1=0.6897 AUC=0.8030 Caso_ID=98
+  [LightGBM]     Fold 9/10 -> Recall=0.6923 F1=0.6545 AUC=0.8085 Caso_ID=99
+  [LightGBM]     Fold 10/10 -> Recall=0.4231 F1=0.4490 AUC=0.7023 Caso_ID=100
+  [OK] LightGBM: 20 casos — Recall promedio=0.6707 — 11.1s
+
+=================================================================
+  3. VERIFICACIÓN DE INTEGRIDAD
+=================================================================
+  Nota: en este punto solo existen los 10 Config_ID de Fase 5 (SMOTE) — la verificación completa de 200 casos / 20 Config_ID se hace tras Fase 6, según el protocolo.
+  Integridad verificada: 100 casos OK (total en BD: 100)
+
+=================================================================
+  4. RESUMEN DE FASE 5
+=================================================================
+  Total de casos registrados : 100
+  Tiempo total                : 0.9 minutos
+
+  Recall promedio por algoritmo:
+    Regresión Logística   : 0.7128  (min=0.5385, max=0.9231, 20 casos, 4.65s)
+    SVM                   : 0.7536  (min=0.5769, max=0.9630, 20 casos, 11.28s)
+    Random Forest         : 0.6898  (min=0.5385, max=0.8148, 20 casos, 18.69s)
+    XGBoost               : 0.6840  (min=0.4231, max=0.8519, 20 casos, 9.87s)
+    LightGBM              : 0.6707  (min=0.4231, max=0.8519, 20 casos, 11.06s)
+
+  Salidas generadas:
+    MySQL      → tabla registro_experimental (+100 filas, Run_ID=FASE5)
+    CSV        → resultados/csv/fre_casos.csv
+    Word       → resultados/fichas_word/FRE_RL.docx
+                 resultados/fichas_word/FRE_SVM.docx
+                 resultados/fichas_word/FRE_RF.docx
+                 resultados/fichas_word/FRE_XGBoost.docx
+                 resultados/fichas_word/FRE_LightGBM.docx
+    Reporte    → resumenes/fase5_experimento/reporte_experimento_smote.txt
+
+  Puede confirmar 'Fase 5 confirmada, sigue'.
+=================================================================

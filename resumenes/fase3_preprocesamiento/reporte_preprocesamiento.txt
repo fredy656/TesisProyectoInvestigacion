@@ -1,0 +1,73 @@
+=================================================================
+  REPORTE PREPROCESAMIENTO — FASE 3
+  Tesis: Comparación de algoritmos ML / Diabetes Tipo 2
+  Investigador: Fredy Edgardo Castellon Osorto
+  Fecha y hora: 2026-06-30 10:13:08
+=================================================================
+
+=================================================================
+  1. CARGANDO DATASETS
+=================================================================
+  [OK] PIDD      : 768 × 9
+  [OK] Frankfurt : 2000 × 9
+
+=================================================================
+  2. REEMPLAZANDO CEROS BIOLÓGICOS → NaN
+=================================================================
+  Columnas tratadas: ['Glucose', 'BloodPressure', 'SkinThickness', 'Insulin', 'BMI']
+  (La imputación real ocurre dentro de cada fold en Fase 5/6)
+
+=================================================================
+  ANÁLISIS DE CEROS → NaN: PIDD
+=================================================================
+  Glucose                       :    5 ceros →    5 NaN (0.7%)
+  BloodPressure                 :   35 ceros →   35 NaN (4.6%)
+  SkinThickness                 :  227 ceros →  227 NaN (29.6%)
+  Insulin                       :  374 ceros →  374 NaN (48.7%)
+  BMI                           :   11 ceros →   11 NaN (1.4%)
+
+  Total NaN por columna tras preprocesamiento:
+    Glucose                       : 5
+    BloodPressure                 : 35
+    SkinThickness                 : 227
+    Insulin                       : 374
+    BMI                           : 11
+
+=================================================================
+  ANÁLISIS DE CEROS → NaN: Frankfurt
+=================================================================
+  Glucose                       :   13 ceros →   13 NaN (0.7%)
+  BloodPressure                 :   90 ceros →   90 NaN (4.5%)
+  SkinThickness                 :  573 ceros →  573 NaN (28.6%)
+  Insulin                       :  956 ceros →  956 NaN (47.8%)
+  BMI                           :   28 ceros →   28 NaN (1.4%)
+
+  Total NaN por columna tras preprocesamiento:
+    Glucose                       : 13
+    BloodPressure                 : 90
+    SkinThickness                 : 573
+    Insulin                       : 956
+    BMI                           : 28
+
+=================================================================
+  3. SERIALIZACIÓN EN .pkl
+=================================================================
+  [OK] pidd_preprocessed.pkl  — 768 filas
+  [OK] frankfurt_preprocessed.pkl — 2000 filas
+  [OK] Integridad de archivos .pkl verificada
+
+=================================================================
+  4. GENERANDO GRÁFICAS
+=================================================================
+  Carpeta: C:\Users\DELL\Desktop\TesisProyectoInvestigacion\graficas\fase3_preprocesamiento
+  [OK] g1_ceros_nan_pidd.png
+  [OK] g2_ceros_nan_frankfurt.png
+
+=================================================================
+  RESULTADO FINAL
+=================================================================
+  Preprocesamiento inicial completado correctamente.
+  Archivos .pkl listos en data_procesada/
+  Gráficas generadas en graficas/fase3_preprocesamiento/
+  Puede confirmar 'Fase 3 confirmada, sigue'.
+=================================================================

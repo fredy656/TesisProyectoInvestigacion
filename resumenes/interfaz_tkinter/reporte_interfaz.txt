@@ -1,0 +1,131 @@
+=================================================================
+  REPORTE — INTERFAZ GRÁFICA DE CORRIDAS (Paso 2 del plan)
+  Tesis: Comparación de algoritmos ML / Diabetes Tipo 2
+  Investigador: Fredy Edgardo Castellon Osorto
+  UNAH — Campus Choluteca
+=================================================================
+
+1. OBJETIVO
+-----------------------------------------------------------------
+  Construir un panel gráfico que permita configurar y lanzar
+  corridas del experimento (algoritmos, normalización, balanceo,
+  K-Folds, Run_ID) sin editar código a mano, conectado a config.py
+  y reutilizando el pipeline validado en fase4_piloto.py.
+
+2. ARCHIVOS GENERADOS
+-----------------------------------------------------------------
+  config.py
+    - Módulo central de configuración (K_FOLDS, RANDOM_STATE,
+      ALGORITMOS, NORMALIZACIONES, OPCIONES_BALANCEO, rutas).
+    - expandir_seleccion(): convierte la etiqueta "Ambas" en las
+      dos opciones reales (no se trata como un tercer valor).
+    - generar_config_id(): produce los 20 Config_ID únicos
+      (5 algoritmos x 2 normalizaciones x 2 balanceos), p.ej.
+      "RL-MM-SM", "SVM-ZS-NS".
+    - calificar_metrica(): escala cualitativa Deficiente /
+      Sin discriminación (AUC-ROC) / Pobre / Aceptable /
+      Excelente / Sobresaliente, según Hosmer-Lemeshow-Sturdivant
+      (2013), extendida por protocolo a las 5 métricas.
+
+  motor_experimento.py
+    - Generaliza el pipeline anti-leakage de fase4_piloto.py:
+      Imputer (fit train) -> Scaler (fit train) -> SMOTE opcional
+      (solo train) -> modelo -> métricas -> FRELogger.registrar().
+    - Función ejecutar_experimento(algoritmos, normalizaciones,
+      balanceos, run_id, ...) — la reutilizarán fase5 y fase6
+      para no duplicar la lógica del pipeline.
+
+  interfaz_customtkinter.py  (interfaz definitiva)
+    - Panel gráfico construido con CustomTkinter (capa moderna
+      sobre Tkinter: esquinas redondeadas, tarjetas, tipografía
+      más cuidada). Nueva dependencia añadida a requirements.txt.
+    - Algoritmos: chips compactos (icono + checkbox + etiqueta),
+      64px de alto, con botones "Seleccionar todos" / "Ninguno".
+    - Normalización y Balanceo: radiobuttons simples (círculo +
+      texto), incluyendo "Ambas", que se expande vía
+      config.expandir_seleccion() — nunca se registra como valor
+      literal en Config_ID.
+    - Parámetros: Run_ID (con texto explicativo de qué es y por
+      qué cambiarlo antes de una corrida real), K-Folds, checkbox
+      y ruta de ficha Word opcional.
+    - Resumen de casos centrado y en tamaño grande, visible antes
+      de ejecutar.
+    - Ejecución en segundo plano (hilo separado) con consola
+      oscura tipo terminal, barra de progreso real (folds
+      completados / total), y diálogo de confirmación propio antes
+      de escribir en MySQL/CSV/Word.
+
+  interfaz_tkinter.py (ttk puro) — ELIMINADO
+    - Fue la primera versión, sin dependencias nuevas. Se descartó
+      a favor de CustomTkinter tras revisión visual del usuario
+      (bordes redondeados, chips y tipografía más modernos).
+      La lógica no se perdió: config.py y motor_experimento.py son
+      compartidos e independientes de la capa visual.
+
+3. DECISIÓN DE DISEÑO VISUAL — FINAL
+-----------------------------------------------------------------
+  Se evaluaron 3 opciones:
+    a) Tkinter/ttk puro           -> descartada (visual limitado)
+    b) CustomTkinter              -> ELEGIDA (definitiva)
+    c) pywebview + HTML/Tailwind  -> descartada (dependencia de
+       internet para Tailwind CDN salvo que se descargue local;
+       mayor complejidad para conectar el JS del mockup a Python)
+
+  requirements.txt actualizado con: customtkinter==6.0.0
+
+4. VERIFICACIONES REALIZADAS
+-----------------------------------------------------------------
+  [OK] config.py importa y calcula correctamente 100 casos
+       (5 algoritmos x 2 normalizaciones x 10 folds, caso Fase 5/6
+       por separado) y 200 casos combinados (x2 balanceos).
+  [OK] generar_config_id() produce las 20 combinaciones únicas
+       esperadas por FRELogger.verificar_integridad().
+  [OK] motor_experimento.py importa sin errores.
+  [OK] interfaz_customtkinter.py: lógica de selección de
+       algoritmos, expansión de "Ambas" en normalización/balanceo,
+       y recalculo en vivo del total de casos, probados mediante
+       simulación automatizada (sin ejecutar una corrida real).
+  [OK] Ajustes de layout tras revisión visual: espaciado de
+       Run_ID/K-Folds corregido, resumen centrado y agrandado,
+       chips reducidos de 92px a 64px de alto.
+  [PENDIENTE] Ejecución real end-to-end desde la interfaz
+       (requiere MySQL/XAMPP activo) — se validará junto con
+       Fase 5, o antes si el usuario lo solicita.
+
+5. PENDIENTE ANTES DE FASE 5 — ESTADO ACTUALIZADO
+-----------------------------------------------------------------
+  [COMPLETADO] Limpieza de datos del piloto — ver
+    resumenes/fase4_piloto/reporte_limpieza_piloto.txt.
+    Backup: piloto_backup_mysql.csv (10 filas) y
+    piloto_backup_csv.csv (12 filas). MySQL y fre_casos.csv
+    quedaron en 0 filas de datos, listos para Fase 5.
+
+  [COMPLETADO] DICCIONARIO_FRE integrado:
+    - Definido una sola vez en instrumento/fre_logger.py
+      (fuente única, sin duplicar).
+    - Ficha Word: nueva "SECCIÓN 7 — DICCIONARIO DE DATOS DEL FRE",
+      verificado que aparece SOLO en la primera ficha de cada
+      documento Word (probado con una corrida de prueba de 2 fichas
+      — la sección 7 apareció una sola vez, en la primera).
+    - Exportado a instrumento/diccionario_fre.md (tabla markdown)
+      vía fre_logger.generar_diccionario_markdown() — listo para
+      pegar en la sección del Instrumento del protocolo.
+    - Pendiente: agregarlo también como panel colapsable en el
+      dashboard de Streamlit (se hará cuando se construya el
+      dashboard, reutilizando fre_logger.DICCIONARIO_FRE).
+
+  [COMPLETADO] calificar_metrica() integrado en la ficha Word:
+    Sección 4 (Métricas de Desempeño) ahora muestra la calificación
+    cualitativa junto a cada valor (Accuracy, Precision, Recall,
+    F1, AUC-ROC con caso especial "Sin discriminación").
+
+6. RESULTADO
+-----------------------------------------------------------------
+  Interfaz gráfica (CustomTkinter) finalizada, conectada a
+  config.py y motor_experimento.py. Único archivo de interfaz en
+  el proyecto: interfaz_customtkinter.py.
+
+  Limpieza del piloto y diccionario de datos FRE completados.
+  Proyecto listo para iniciar Fase 5 (experimento completo con
+  SMOTE, 100 casos).
+=================================================================

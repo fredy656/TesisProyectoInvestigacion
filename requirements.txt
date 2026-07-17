@@ -1,0 +1,215 @@
+# =============================================================================
+# requirements.txt — Tesis ML Diabetes
+# Investigador: Fredy Edgardo Castellon Osorto
+# Universidad Nacional Autónoma de Honduras — Campus Choluteca
+# Python: 3.13.x
+# Última actualización: 2026-07-13
+# =============================================================================
+# Este archivo cumple DOS funciones:
+#   1. Es el archivo técnico estándar de pip — todo lo que NO empieza con
+#      "#" es una dependencia real, instalable con:
+#        py -3.13 -m pip install -r requirements.txt
+#   2. Documenta, en comentarios, TODOS los requerimientos para reproducir
+#      el experimento completo desde cero (software externo, datos de
+#      entrada, base de datos, estructura de carpetas, parámetros
+#      metodológicos fijos y el orden de ejecución) — no solo las
+#      librerías de Python.
+# =============================================================================
+
+
+# -----------------------------------------------------------------------------
+# 1. SOFTWARE BASE (no instalable vía pip — debe instalarse aparte)
+# -----------------------------------------------------------------------------
+#   - Python 3.13.x
+#       Usar siempre "py -3.13" en la terminal, nunca "python" a secas.
+#   - XAMPP (o MySQL Server / MariaDB standalone) con MySQL activo
+#       Requerido por instrumento/fre_logger.py (FRELogger) para registrar
+#       cada caso experimental. Sin esto, ninguna fase desde Fase 4 en
+#       adelante puede ejecutarse.
+#   - Microsoft Word (o cualquier lector .docx)
+#       Solo para abrir las fichas de registro generadas — no es una
+#       dependencia del código, es para revisión humana.
+#   - Editor / IDE (VS Code recomendado)
+
+
+# -----------------------------------------------------------------------------
+# 2. LIBRERÍAS DE PYTHON (instalables vía pip — sección funcional del archivo)
+# -----------------------------------------------------------------------------
+
+# Algoritmos de clasificación (Regresión Logística, SVM, Random Forest),
+# métricas de evaluación, imputación, normalización y StratifiedKFold
+scikit-learn==1.8.0
+
+# Técnica de balanceo de clases SMOTE (aplicada intra-fold)
+imbalanced-learn==0.14.1
+
+# Algoritmo de boosting XGBoost
+xgboost==3.2.0
+
+# Algoritmo de boosting LightGBM
+lightgbm==4.6.0
+
+# Manipulación y estructuras de datos (DataFrames, CSV)
+pandas==3.0.3
+
+# Cómputo numérico (arrays, operaciones vectorizadas)
+numpy==2.4.6
+
+# Serialización de modelos entrenados (reservado para Fase 10 —
+# exportación del modelo final)
+joblib==1.5.3
+
+# Dashboard de visualización (solo lectura, conectado a MySQL en tiempo real)
+streamlit==1.58.0
+
+# Pruebas estadísticas: Shapiro-Wilk, Kruskal-Wallis, Mann-Whitney U (Fase 7),
+# Wilcoxon signed-rank (Fase 7B, comparación de Normalización)
+scipy==1.17.1
+
+# Conexión a la base de datos MySQL desde Python
+mysql-connector-python==9.7.0
+
+# Generación automatizada de las fichas de registro experimental en Word
+python-docx==1.2.0
+
+# Generación de gráficas (EDA, preprocesamiento, Fase 7)
+matplotlib
+
+# Estilo visual de las gráficas (paleta, temas)
+seaborn
+
+# Interfaz gráfica de escritorio (panel de corridas experimentales)
+customtkinter==6.0.0
+
+# Prueba post hoc de Nemenyi (Fase 7 — complementaria a Friedman, cuando
+# los folds son pareados/bloqueados entre los 5 algoritmos)
+scikit-posthocs==0.14.0
+
+# Regresión Beta (Fase 7C — Recall es una proporción en [0,1], modelo
+# conjunto con interacción Algoritmo:Balanceo)
+statsmodels==0.14.6
+
+
+# -----------------------------------------------------------------------------
+# 3. DATOS DE ENTRADA (deben existir antes de ejecutar Fase 0)
+# -----------------------------------------------------------------------------
+#   - data/PimaIndiansDiabetesDatabase.csv
+#       768 filas, 9 columnas (8 predictoras + Outcome binario).
+#       Población principal del experimento (Fases 0 a 7).
+#   - data/FrankfurtHospitalDiabetesDataset.csv
+#       Reservado para Fase 8 (validación externa, aún no trabajada).
+
+
+# -----------------------------------------------------------------------------
+# 4. BASE DE DATOS MYSQL
+# -----------------------------------------------------------------------------
+#   Conexión: host=localhost, user=root, password="" (config. por defecto
+#   de XAMPP — sin contraseña).
+#
+#   - Base de datos "tesis_fre"
+#       Se crea automáticamente la primera vez que se instancia FRELogger.
+#       Tablas:
+#         registro_experimental   (201 filas: 200 CV + 1 validación externa)
+#         resumen_configuracion   (20 configuraciones)
+#         resultados_estadisticos (96 filas: Shapiro-Wilk, Kruskal-Wallis,
+#                                  ε², Mann-Whitney U, Wilcoxon signed-rank,
+#                                  Friedman, Nemenyi, correlación biserial,
+#                                  correlación r de Wilcoxon — Fase 7 y 7B)
+#         regresion_beta          (12 filas: 11 coeficientes del modelo de
+#                                  Regresión Beta + 1 Pseudo R² McFadden —
+#                                  Fase 7C)
+#         analisis_complementario (15 filas: descriptivos globales,
+#                                  KS-Lilliefors, Levene, Kendall's W,
+#                                  Δ generalización — Fase 7D, tabla nueva,
+#                                  no modifica ninguna de las anteriores)
+#       NOTA: la tabla "fase7_recall_por_fold" existió en una versión
+#       anterior de Fase 7 (método de promediado descartado) — ya NO
+#       existe, fue eliminada (DROP TABLE) al corregir la metodología.
+#   - Base de datos "tesis_fre_demo" (opcional)
+#       Solo si se usa el "Modo Demostración" de la interfaz gráfica —
+#       aísla por completo cualquier corrida de prueba de los datos reales.
+
+
+# -----------------------------------------------------------------------------
+# 5. ESTRUCTURA DE CARPETAS DEL PROYECTO
+# -----------------------------------------------------------------------------
+#   Todas se crean automáticamente al ejecutar los scripts (requieren
+#   permisos de escritura en la carpeta raíz del proyecto):
+#
+#   data/                     (ya debe existir, con los 2 CSV de entrada)
+#   data_procesada/           generada por fases/fase3_preprocesamiento.py
+#   fases/                    fase0_entorno.py .. fase10_exportacion_final.py
+#                             (12 scripts, incluye fase7b_exploratorio.py y
+#                             fase7c_regresion_beta.py)
+#   instrumento/              fre_logger.py, create_tabla.sql,
+#                             diccionario_fre.md
+#   modelos/                  modelo_final.pkl (Fase 8)
+#   resultados/csv/           fre_casos.csv (201 filas), resumen_configuracion.csv
+#                             (20 filas), resultados_estadisticos.csv (96 filas),
+#                             regresion_beta.csv (12 filas),
+#                             resultados_complementarios.csv (15 filas, Fase 7D),
+#                             demo/ (Modo Demo)
+#   resultados/fichas_word/   FRE_Piloto.docx, FRE_RL.docx, FRE_SVM.docx,
+#                             FRE_RF.docx, FRE_XGBoost.docx, FRE_LightGBM.docx,
+#                             FRE_Validacion_Externa.docx,
+#                             Fase7_y_7B_Explicacion_Resultados.docx,
+#                             Capitulo_Metodologia_Recursos.docx, demo/
+#   resumenes/faseN_x/        un reporte .txt por cada fase ejecutada, más
+#                             resumen_general/ (resumen_experimento_completo.txt,
+#                             resultados_capitulo_IV.txt, COMANDOS_POR_FASE.txt)
+#   graficas/faseN_x/         gráficas .png por cada fase que las genera
+#   dashboard/                dashboard_fre.py (Streamlit)
+#   (raíz del proyecto)       config.py, motor_experimento.py,
+#                             interfaz_customtkinter.py, limpiar_piloto.py
+
+
+# -----------------------------------------------------------------------------
+# 6. PARÁMETROS METODOLÓGICOS FIJOS (definidos en config.py — no
+#    modificar sin aprobación del asesor)
+# -----------------------------------------------------------------------------
+#   K_FOLDS = 10          RANDOM_STATE = 42
+#   5 algoritmos x 2 normalizaciones x 2 condiciones de balanceo
+#     = 20 configuraciones x 10 folds = 200 casos experimentales
+#   Alfa = 0.05 en todas las pruebas estadísticas (Bonferroni ajustado
+#     en los post hoc de Fase 7: 0.05 / 10 comparaciones = 0.005)
+#   Fase 7: 4 análisis de Kruskal-Wallis + Friedman independientes (uno
+#     por Normalización x Balanceo), NUNCA promediando condiciones entre sí
+#   Fase 7C: Regresión Beta con categorías de referencia Regresión
+#     Logística + MinMax Scaling + SMOTE (intra-fold)
+
+
+# -----------------------------------------------------------------------------
+# 7. ORDEN DE EJECUCIÓN (comandos, desde la raíz del proyecto)
+# -----------------------------------------------------------------------------
+#   py -3.13 fases\fase0_entorno.py
+#   py -3.13 fases\fase1_requirements.py
+#   py -3.13 fases\fase2_eda.py
+#   py -3.13 fases\fase3_preprocesamiento.py
+#   py -3.13 fases\fase4_piloto.py            (requiere create_tabla.sql
+#                                               corrido antes en phpMyAdmin)
+#   py -3.13 fases\fase5_experimento_smote.py
+#   py -3.13 fases\fase6_experimento_sin_smote.py
+#   py -3.13 fases\fase7_hipotesis.py         (Kruskal-Wallis + Friedman/
+#                                               Nemenyi + biserial, 4 análisis)
+#   py -3.13 fases\fase7b_exploratorio.py     (Wilcoxon signed-rank +
+#                                               r [Normalización, pareado]
+#                                               / Mann-Whitney U + biserial
+#                                               [Balanceo, independiente])
+#   py -3.13 fases\fase7c_regresion_beta.py   (Regresión Beta, 200 casos,
+#                                               interacción Algoritmo:Balanceo)
+#   py -3.13 fases\fase7d_analisis_complementario.py  (COMPLEMENTARIA, no
+#                                               modifica 7/7B/7C/8; lee solo
+#                                               fre_casos.csv y
+#                                               resultados_estadisticos.csv:
+#                                               descriptivos globales,
+#                                               KS-Lilliefors, Levene,
+#                                               Kendall's W, Δ generalización;
+#                                               + 3 gráficas nuevas en
+#                                               graficas\fase7d_analisis_complementario\)
+#   py -3.13 fases\fase8_validacion_externa.py  (validación con Frankfurt)
+#   py -3.13 fases\fase9_visualizaciones.py     (heatmap, boxplot, matrices)
+#   py -3.13 fases\fase10_exportacion_final.py  (resumen general final)
+#
+#   Visualización, en cualquier momento:
+#   py -3.13 -m streamlit run dashboard\dashboard_fre.py
+#   py -3.13 interfaz_customtkinter.py

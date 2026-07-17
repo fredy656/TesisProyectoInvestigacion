@@ -1,0 +1,39 @@
+=================================================================
+  REPORTE — LIMPIEZA DE DATOS DEL PILOTO (previo a Fase 5)
+  Tesis: Comparación de algoritmos ML / Diabetes Tipo 2
+  Investigador: Fredy Edgardo Castellon Osorto
+  Fecha y hora: 2026-07-10 23:17:47
+=================================================================
+
+=================================================================
+  1. BACKUP Y LIMPIEZA EN MYSQL
+=================================================================
+  [OK] Backup MySQL -> C:\Users\DELL\Desktop\TesisProyectoInvestigacion\resumenes\fase4_piloto\piloto_backup_mysql.csv (10 filas)
+  [OK] DELETE ejecutado — 10 filas eliminadas de MySQL
+  [OK] Filas restantes en MySQL: 0
+
+=================================================================
+  2. BACKUP Y LIMPIEZA DE fre_casos.csv
+=================================================================
+  [OK] Backup CSV -> C:\Users\DELL\Desktop\TesisProyectoInvestigacion\resumenes\fase4_piloto\piloto_backup_csv.csv (12 filas)
+  [OK] fre_casos.csv reescrito sin filas PILOTO — 0 filas restantes
+
+=================================================================
+  3. FICHA WORD DEL PILOTO
+=================================================================
+  [OK] FRE_Piloto.docx se conserva intacto como evidencia del sanity check.
+       No se mezcla con las fichas de Fase 5/6.
+
+=================================================================
+  RESULTADO FINAL
+=================================================================
+  MySQL: 10 filas PILOTO eliminadas, 0 filas restantes.
+  CSV:   12 filas PILOTO respaldadas y removidas, 0 filas restantes.
+
+  Backups disponibles en resumenes/fase4_piloto/:
+    - piloto_backup_mysql.csv
+    - piloto_backup_csv.csv
+
+  Base de datos y CSV listos para Fase 5 sin contaminación del piloto.
+  Puede confirmar 'Limpieza del piloto confirmada, sigue'.
+=================================================================

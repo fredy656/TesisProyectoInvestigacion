@@ -1,0 +1,70 @@
+=================================================================
+  REPORTE FASE 8 — VALIDACIÓN EXTERNA (Frankfurt)
+  Tesis: Comparación de algoritmos ML / Diabetes Tipo 2
+  Investigador: Fredy Edgardo Castellon Osorto
+  Fecha y hora: 2026-07-12 13:57:03
+=================================================================
+
+=================================================================
+  1. IDENTIFICANDO LA MEJOR CONFIGURACIÓN
+=================================================================
+  Mejor configuración (por Recall promedio en validación cruzada):
+    Algoritmo      : SVM
+    Normalización  : MinMax Scaling
+    Balanceo       : SMOTE (intra-fold)
+    Config_ID      : SVM-MM-SM
+    Recall promedio (CV, 10 folds): 0.7650
+
+=================================================================
+  2. CARGANDO DATASETS (PIDD completo + Frankfurt)
+=================================================================
+  PIDD (entrenamiento completo): 768 muestras (268 positivos, 500 negativos)
+  Frankfurt (prueba externa)   : 2000 muestras (684 positivos, 1316 negativos)
+
+=================================================================
+  3. ENTRENANDO EL MODELO FINAL CON PIDD COMPLETO
+=================================================================
+  Pipeline: imputer -> scaler -> smote -> modelo
+  Entrenado sobre los 768 casos de PIDD (SMOTE aplicado solo al entrenamiento, si corresponde)
+  Tiempo de entrenamiento: 0.17s
+
+=================================================================
+  4. EVALUANDO SOBRE FRANKFURT (sin reentrenar)
+=================================================================
+  Accuracy   = 0.8040  (Desempeño excelente)
+  Precision  = 0.6690  (Desempeño pobre)
+  Recall     = 0.8450  (Desempeño excelente)  <- VD principal
+  F1-Score   = 0.7468  (Desempeño aceptable)
+  AUC-ROC    = 0.8811  (Discriminación excelente)
+  Matriz de confusión: VP=578 FP=286 FN=106 VN=1030
+  Tiempo de predicción: 0.2758s
+
+  Comparación: Recall en validación cruzada (PIDD, 10 folds) = 0.7650  vs  Recall en validación externa (Frankfurt) = 0.8450  (diferencia = +0.0800)
+
+=================================================================
+  5. REGISTRANDO EL CASO EN FRELogger
+=================================================================
+  [OK] Caso registrado con Caso_ID=201 en MySQL, CSV y FRE_Validacion_Externa.docx
+
+=================================================================
+  6. SERIALIZANDO EL MODELO FINAL
+=================================================================
+  [OK] Modelo guardado en: C:\Users\DELL\Desktop\TesisProyectoInvestigacion\modelos\modelo_final.pkl
+
+=================================================================
+  RESULTADO FINAL
+=================================================================
+  Configuración final: SVM + MinMax Scaling + SMOTE (intra-fold)
+  Recall en validación cruzada (PIDD) : 0.7650
+  Recall en validación externa (Frankfurt): 0.8450
+  Tiempo total: 0.76s
+
+  Salidas generadas:
+    MySQL      → registro_experimental (+1 fila, Caso_ID=201, Run_ID=FASE8)
+    CSV        → resultados/csv/fre_casos.csv
+    Word       → resultados/fichas_word/FRE_Validacion_Externa.docx
+    Modelo     → modelos/modelo_final.pkl
+    Reporte    → resumenes/fase8_validacion/reporte_validacion_externa.txt
+
+  Puede confirmar 'Fase 8 confirmada, sigue'.
+=================================================================

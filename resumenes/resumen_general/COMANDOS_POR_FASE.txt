@@ -1,0 +1,294 @@
+==============================================================
+  COMANDOS DE EJECUCIÓN POR FASE
+  Tesis: Comparación de algoritmos ML / Diabetes Tipo 2
+  Investigador: Fredy Edgardo Castellon Osorto
+  UNAH — Campus Choluteca
+==============================================================
+
+IMPORTANTE: Usar siempre "py -3.13" en lugar de "python".
+Ejecutar siempre desde la carpeta raíz del proyecto.
+Abre la terminal en VS Code (Ctrl + `) y escribe primero:
+
+  cd "c:\Users\DELL\Desktop\TesisProyectoInvestigacion"
+
+Luego ejecuta el comando de cada fase en orden, esperando
+confirmación antes de pasar a la siguiente.
+
+==============================================================
+INSTALACIÓN ÚNICA (ejecutar UNA sola vez antes de Fase 0)
+==============================================================
+  py -3.13 -m pip install scikit-learn imbalanced-learn xgboost lightgbm joblib streamlit scipy mysql-connector-python python-docx matplotlib seaborn
+
+==============================================================
+FASE 0 — Verificación del Entorno
+==============================================================
+  py -3.13 fases/fase0_entorno.py
+
+  Qué hace : Verifica Python, librerías, datasets y MySQL.
+  Salida   : resumenes/fase0_entorno/reporte_entorno.txt
+  Confirmar: "Fase 0 confirmada, sigue"
+
+==============================================================
+FASE 1 — Instalación de Dependencias
+==============================================================
+  py -3.13 fases/fase1_requirements.py
+
+  Qué hace : Verifica que todas las librerías estén instaladas
+             y genera requirements.txt en la raíz.
+  Salida   : requirements.txt
+  Confirmar: "Fase 1 confirmada, sigue"
+
+==============================================================
+FASE 2 — Exploración de Datos (EDA)
+==============================================================
+  py -3.13 fases/fase2_eda.py
+
+  Qué hace : Analiza estructura, tipos, valores faltantes
+             (ceros biológicos) y distribución de clases
+             de ambos datasets. Incluye mapas de correlación de las 8
+             variables predictoras en Pearson (g5/g6) Y Spearman (g7/g8,
+             no paramétrica -- más robusta ante variables asimétricas
+             como Insulin o DiabetesPedigreeFunction; no reemplaza g5/g6).
+  Salida   : graficas/fase2_eda/  (8 gráficas .png)
+             resumenes/fase2_eda/reporte_eda.txt
+  Confirmar: "Fase 2 confirmada, sigue"
+
+==============================================================
+FASE 3 — Preprocesamiento Inicial
+==============================================================
+  py -3.13 fases/fase3_preprocesamiento.py
+
+  Qué hace : Reemplaza ceros biológicos por NaN en columnas
+             (Glucose, BloodPressure, SkinThickness, Insulin,
+             BMI) y serializa ambos datasets en .pkl.
+  Salida   : data_procesada/pidd_preprocessed.pkl
+             data_procesada/frankfurt_preprocessed.pkl
+             graficas/fase3_preprocesamiento/  (2 gráficas)
+  Confirmar: "Fase 3 confirmada, sigue"
+
+==============================================================
+FASE 4 — Prueba Piloto (Sanity Check)
+==============================================================
+  PASO 4a — Crear la base de datos MySQL:
+  (Abrir phpMyAdmin en http://localhost/phpmyadmin,
+   importar o ejecutar manualmente el archivo:)
+   instrumento/create_tabla.sql
+
+  PASO 4b — Ejecutar la prueba piloto:
+  py -3.13 fases/fase4_piloto.py
+
+  Qué hace : Construye FRELogger completo (MySQL + CSV + Word),
+             ejecuta SVM + MinMax + SMOTE con k=2 folds,
+             Run_ID="PILOTO".
+  Salida   : MySQL → tabla registro_experimental (2 filas)
+             resultados/csv/fre_casos.csv
+             resultados/fichas_word/FRE_Piloto.docx
+             resumenes/fase4_piloto/reporte_piloto.txt
+  Confirmar: "Fase 4 confirmada, sigue"
+
+==============================================================
+FASE 5 — Experimento Principal CON SMOTE
+==============================================================
+  py -3.13 fases/fase5_experimento_smote.py
+
+  Qué hace : Ejecuta 100 corridas (5 algoritmos × 2
+             normalizaciones × 10 folds) con SMOTE intra-fold.
+             Registra cada fold en MySQL y genera las fichas
+             Word por algoritmo.
+  Salida   : MySQL → 100 filas nuevas
+             resultados/fichas_word/FRE_RL.docx
+             resultados/fichas_word/FRE_SVM.docx
+             resultados/fichas_word/FRE_RF.docx
+             resultados/fichas_word/FRE_XGBoost.docx
+             resultados/fichas_word/FRE_LightGBM.docx
+             resumenes/fase5_experimento/reporte_experimento_smote.txt
+  Tiempo   : ~10–30 minutos dependiendo del hardware.
+  Confirmar: "Fase 5 confirmada, sigue"
+
+==============================================================
+FASE 6 — Experimento SIN SMOTE (análisis de sensibilidad)
+==============================================================
+  py -3.13 fases/fase6_experimento_sin_smote.py
+
+  Qué hace : Repite las 100 corridas sin balanceo de clases,
+             bajo idénticas condiciones. Acumula fichas en
+             los mismos 5 documentos Word.
+  Salida   : MySQL → 100 filas nuevas (total: 200)
+             resumenes/fase6_sin_smote/reporte_sin_smote.txt
+  Confirmar: "Fase 6 confirmada, sigue"
+
+==============================================================
+[VERIFICACIÓN OBLIGATORIA DE INTEGRIDAD — entre Fase 6 y 7]
+==============================================================
+  py -3.13 -c "import sys; sys.path.insert(0,'instrumento'); from fre_logger import FRELogger; FRELogger().verificar_integridad()"
+
+  Qué hace : Valida que existan exactamente 10 filas por
+             Config_ID, sin valores nulos, y que
+             VP+FP+FN+VN == N_test en cada fila.
+  Resultado: Debe decir 'Integridad verificada: 200 casos OK'
+  Confirmar: "Verificación de integridad OK, sigue"
+
+==============================================================
+FASE 7 — Análisis Estadístico de Hipótesis
+==============================================================
+  py -3.13 fases/fase7_hipotesis.py
+
+  Qué hace : 4 análisis de Kruskal-Wallis independientes, uno por cada
+             combinación real de Normalización x Balanceo (MinMax+SMOTE,
+             Z-score+SMOTE, MinMax+Sin balanceo, Z-score+Sin balanceo).
+             Cada análisis incluye Shapiro-Wilk previo (5 algoritmos),
+             Kruskal-Wallis, epsilon-cuadrado (tamaño del efecto),
+             Mann-Whitney U post hoc con corrección de Bonferroni si el
+             Kruskal-Wallis de esa condición resultó significativo, más
+             las pruebas complementarias:
+               - Friedman (folds pareados, Demšar 2006) -- más potencia
+                 que Kruskal-Wallis en este diseño porque el Fold N es
+                 la MISMA partición para los 5 algoritmos.
+               - Nemenyi post hoc (solo si Friedman fue significativo
+                 en esa combinación).
+               - Correlación biserial por rangos -- tamaño del efecto
+                 de cada Mann-Whitney U del post hoc (r=1-(2U)/(n1*n2)).
+  Salida   : graficas/fase7_estadistico/  (boxplots 4 paneles + ε²)
+             resumenes/fase7_hipotesis/reporte_fase7.txt
+             resultados/csv/resultados_estadisticos.csv
+  Confirmar: "Fase 7 confirmada, sigue"
+
+==============================================================
+FASE 7B — Análisis Exploratorio de Normalización
+==============================================================
+  py -3.13 fases/fase7b_exploratorio.py
+
+  Qué hace : Dos análisis exploratorios/descriptivos (no son contraste de
+             hipótesis formal), cada uno con la prueba no paramétrica
+             correcta según el tipo de muestra:
+               2.1 Normalización (MinMax vs Z-score, balanceo fijo en
+                   SMOTE, n=50 pares) -- MUESTRAS PAREADAS por
+                   (Algoritmo, Fold), misma lógica que Friedman en
+                   Fase 7 -- usa Wilcoxon signed-rank, con tamaño de
+                   efecto r = z/√n (Rosenthal, 1991).
+               2.2 Balanceo (Con SMOTE vs Sin SMOTE, ambas
+                   normalizaciones agregadas, n=100 por grupo) --
+                   MUESTRAS INDEPENDIENTES (Fase 5 y Fase 6 son corridas
+                   separadas) -- usa Mann-Whitney U, con tamaño de
+                   efecto por correlación biserial por rangos.
+  Salida   : resumenes/fase7b_exploratorio/reporte_fase7b.txt
+             resultados/csv/resultados_estadisticos.csv (actualizado)
+  Confirmar: "Fase 7B confirmada, sigue"
+
+==============================================================
+FASE 7C — Regresión Beta (modelo conjunto con interacciones)
+==============================================================
+  py -3.13 fases/fase7c_regresion_beta.py
+
+  Qué hace : Ajusta un modelo de Regresión Beta (Ferrari y Cribari-Neto,
+             2004) sobre los 200 casos completos de Fase 5+6 en UN SOLO
+             modelo (no 4 análisis separados como Fase 7):
+               Recall ~ Algoritmo + Normalización + Balanceo +
+                        Algoritmo:Balanceo
+             Categorías de referencia: Regresión Logística, MinMax
+             Scaling, SMOTE (intra-fold). El término de interacción
+             Algoritmo:Balanceo permite detectar si el efecto de SMOTE
+             depende de qué algoritmo se use -- algo que Fase 7 no
+             puede responder por sí sola. Aplica la corrección de
+             Smithson y Verkuilen (2006) si algún Recall fuera
+             exactamente 0 o 1 (no ocurre en los datos actuales).
+  Salida   : resultados/csv/regresion_beta.csv
+             resumenes/fase7c_regresion_beta/reporte_regresion_beta.txt
+  Confirmar: "Fase 7C confirmada, sigue"
+
+==============================================================
+FASE 7D — Análisis Estadístico Complementario
+==============================================================
+  py -3.13 fases/fase7d_analisis_complementario.py
+
+  Qué hace : Fase COMPLEMENTARIA -- no modifica ni reemplaza Fase
+             7/7B/7C/8. Lee únicamente desde resultados/csv/fre_casos.csv
+             y resultados/csv/resultados_estadisticos.csv (no MySQL, no
+             otro código de fase). 5 análisis:
+               1. Descriptivos globales (n=200): media/mediana/DE/min/
+                  max/Q1/Q3 de las 5 métricas.
+               2. Kolmogorov-Smirnov con Lilliefors (normalidad global,
+                  n=200, Recall) -- descriptivo, no reemplaza la
+                  justificación ya existente en Fase 7 para usar pruebas
+                  no paramétricas.
+               3. Levene (homogeneidad de varianzas entre los 5
+                  algoritmos), sobre las mismas 4 combinaciones de
+                  Kruskal-Wallis.
+               4. Kendall's W (tamaño de efecto de Friedman), calculado
+                  desde el Chi² que Fase 7 ya guardó (W=Chi²/(n·(k-1))).
+               5. Δ de generalización (Recall externo Frankfurt − Recall
+                  interno CV de la configuración ganadora), con IC 95%
+                  por bootstrap sobre el Recall externo.
+  Salida   : resultados/csv/resultados_complementarios.csv (archivo nuevo)
+             resumenes/fase7d_analisis_complementario/reporte_fase7d.txt
+             MySQL: tabla nueva analisis_complementario
+             graficas/fase7d_analisis_complementario/ (3 gráficas nuevas):
+               - histograma_normalidad_recall.png (Recall global por
+                 algoritmo + curva normal teórica, complemento visual del
+                 KS-Lilliefors)
+               - kendall_w_por_combinacion.png (barras, 4 combinaciones)
+               - delta_generalizacion.png (punto + intervalo, interno vs
+                 externo con IC 95% bootstrap)
+  Confirmar: "Fase 7D confirmada, sigue"
+
+==============================================================
+FASE 8 — Validación Externa (Frankfurt)
+==============================================================
+  py -3.13 fases/fase8_validacion_externa.py
+
+  Qué hace : Identifica la mejor configuración por Recall
+             promedio, reentrena con PIDD completo, aplica
+             sobre Frankfurt sin reentrenar, registra el
+             caso 201 en MySQL y genera FRE_Validacion_Externa.
+  Salida   : modelos/modelo_final.pkl
+             resultados/fichas_word/FRE_Validacion_Externa.docx
+             resumenes/fase8_validacion/reporte_validacion_externa.txt
+  Confirmar: "Fase 8 confirmada, sigue"
+
+==============================================================
+FASE 9 — Visualizaciones y Dashboard
+==============================================================
+  PASO 9a — Generar gráficas finales:
+  py -3.13 fases/fase9_visualizaciones.py
+
+  Salida   : graficas/fase9_finales/
+               heatmap_recall_algoritmo_normalizacion.png
+               boxplot_recall_por_algoritmo.png
+               matriz_confusion_pidd.png
+               matriz_confusion_frankfurt.png
+
+  PASO 9b — Lanzar el dashboard Streamlit:
+  py -3.13 -m streamlit run dashboard/dashboard_fre.py
+
+  Qué hace : Abre el visor FRE en el navegador (localhost:8501).
+             Conectado a MySQL en tiempo real.
+             Solo lectura — el usuario navega los registros.
+  Detener  : Ctrl + C en la terminal cuando termines de revisar.
+  Confirmar: "Fase 9 confirmada, sigue"
+
+==============================================================
+FASE 10 — Exportación Final
+==============================================================
+  py -3.13 fases/fase10_exportacion_final.py
+
+  Qué hace : Genera requirements.txt final, exporta CSV
+             definitivos, verifica los 7 documentos Word y
+             escribe el resumen para el Capítulo IV.
+  Salida   : requirements.txt (actualizado)
+             resultados/csv/fre_casos.csv   (200+1 filas)
+             resultados/csv/fre_resumen.csv (20 configs)
+             resumenes/resumen_general/resumen_experimento_completo.txt
+             resumenes/resumen_general/resultados_capitulo_IV.txt
+  Confirmar: "Experimento completo"
+
+==============================================================
+COMANDO ÚTIL: ver los registros actuales en cualquier momento
+==============================================================
+  py -3.13 -c "import mysql.connector, pandas as pd; conn = mysql.connector.connect(host='localhost',user='root',password='',database='tesis_fre'); df = pd.read_sql('SELECT * FROM registro_experimental ORDER BY Caso_ID DESC LIMIT 10', conn); print(df.to_string()); conn.close()"
+
+==============================================================
+COMANDO ÚTIL: contar cuántos casos hay en MySQL
+==============================================================
+  py -3.13 -c "import mysql.connector; conn = mysql.connector.connect(host='localhost',user='root',password='',database='tesis_fre'); cur = conn.cursor(); cur.execute('SELECT COUNT(*) FROM registro_experimental'); print(f'Total de casos registrados: {cur.fetchone()[0]}'); conn.close()"
+
+==============================================================

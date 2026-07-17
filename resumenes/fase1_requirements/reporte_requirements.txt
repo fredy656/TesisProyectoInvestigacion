@@ -1,0 +1,24 @@
+=================================================================
+  REPORTE FASE 1 — INSTALACIÓN DE DEPENDENCIAS
+  Tesis: Comparación de algoritmos ML / Diabetes Tipo 2
+  Investigador: Fredy Edgardo Castellon Osorto
+  Fecha y hora: 2026-06-30 10:05:32
+  Python: 3.13.7
+=================================================================
+
+  [OK   ] scikit-learn==1.8.0
+  [OK   ] imbalanced-learn==0.14.1
+  [OK   ] xgboost==3.2.0
+  [OK   ] lightgbm==4.6.0
+  [OK   ] pandas==3.0.3
+  [OK   ] numpy==2.4.6
+  [OK   ] joblib==1.5.3
+  [OK   ] streamlit==1.58.0
+  [OK   ] scipy==1.17.1
+  [OK   ] mysql-connector-python==9.7.0
+  [OK   ] python-docx==1.2.0
+  [OK   ] matplotlib
+  [OK   ] seaborn
+
+  RESULTADO: TODAS LAS LIBRERIAS INSTALADAS CORRECTAMENTE.
+=================================================================

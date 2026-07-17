@@ -1,0 +1,176 @@
+===========================================================================
+  RESUMEN GENERAL DEL EXPERIMENTO — TODAS LAS FASES
+  Tesis: Comparación de algoritmos ML / Diabetes Tipo 2
+  Investigador: Fredy Edgardo Castellon Osorto
+  UNAH — Campus Choluteca
+  Generado: 2026-07-15 22:23:46
+===========================================================================
+
+FASE 0 — VERIFICACIÓN DEL ENTORNO
+---------------------------------------------------------------------------
+  Qué se hizo: se verificó Python 3.13, las librerías necesarias, la
+  existencia y estructura de los datasets PIDD y Frankfurt, y la
+  conexión a MySQL.
+  Resultado: entorno listo, sin errores.
+
+FASE 1 — INSTALACIÓN DE DEPENDENCIAS
+---------------------------------------------------------------------------
+  Qué se hizo: se instalaron y verificaron las 13 librerías del proyecto,
+  y se generó requirements.txt.
+  Resultado: todas las librerías instaladas correctamente.
+
+FASE 2 — ANÁLISIS EXPLORATORIO DE DATOS (EDA)
+---------------------------------------------------------------------------
+  Qué se hizo: análisis de estructura, tipos, distribución de clases y
+  ceros biológicos de ambos datasets crudos, incluyendo correlación de
+  las 8 variables predictoras en Pearson y Spearman. 8 gráficas generadas.
+  Resultado: PIDD 768 filas (65% no diabético / 35% diabético);
+  Frankfurt 2000 filas (65.8% / 34.2%). Ceros biológicos detectados en
+  Glucose, BloodPressure, SkinThickness, Insulin y BMI en ambos datasets.
+
+FASE 3 — PREPROCESAMIENTO INICIAL
+---------------------------------------------------------------------------
+  Qué se hizo: se reemplazaron los ceros biológicamente imposibles por
+  NaN en las 5 columnas afectadas, y se serializaron ambos datasets en
+  .pkl. La imputación real (mediana) se reservó para dentro de cada fold.
+  Resultado: pidd_preprocessed.pkl y frankfurt_preprocessed.pkl generados
+  e íntegros.
+
+FASE 4 — PRUEBA PILOTO
+---------------------------------------------------------------------------
+  Qué se hizo: se validó el pipeline completo (Imputer -> Scaler -> SMOTE
+  -> modelo -> FRELogger) con una configuración mínima (SVM + MinMax +
+  SMOTE), antes de comprometer el experimento completo.
+  Resultado: pipeline validado end-to-end, sin fuga de información entre
+  train y test. Los datos del piloto se respaldaron y eliminaron antes
+  de Fase 5, para no contaminar el experimento real.
+
+FASE 5 — EXPERIMENTO PRINCIPAL CON SMOTE
+---------------------------------------------------------------------------
+  Qué se hizo: 100 casos (5 algoritmos x 2 normalizaciones x 10 folds)
+  con SMOTE intra-fold, registrados vía FRELogger.
+  Resultado (Recall promedio por algoritmo, con SMOTE):
+    SVM                   : 0.7536
+    Regresión Logística   : 0.7128
+    Random Forest         : 0.6898
+    XGBoost               : 0.6841
+    LightGBM              : 0.6707
+
+FASE 6 — EXPERIMENTO SIN SMOTE (análisis de sensibilidad)
+---------------------------------------------------------------------------
+  Qué se hizo: mismos 100 casos, misma estructura, sin balanceo de
+  clases -- para medir el efecto de SMOTE por comparación.
+  Resultado (Recall promedio por algoritmo, sin SMOTE):
+    SVM                   : 0.5336
+    Regresión Logística   : 0.5433
+    Random Forest         : 0.6250
+    XGBoost               : 0.6264
+    LightGBM              : 0.6299
+  Integridad verificada: 200 casos OK (20 configuraciones x 10 folds).
+
+FASE 7 — PRUEBA DE HIPÓTESIS PRINCIPAL
+---------------------------------------------------------------------------
+  Qué se hizo: 4 análisis de Kruskal-Wallis independientes (uno por cada
+  combinación real Normalización x Balanceo), cada uno con Shapiro-Wilk
+  previo, epsilon-cuadrado, y Mann-Whitney post hoc con Bonferroni si
+  aplicaba. Datos crudos, sin promediar entre condiciones.
+  Resultado:
+    MinMax Scaling             + SMOTE (intra-fold)   -> H=3.6479  p=0.4558  (no significativo)
+    Z-score Standardization    + SMOTE (intra-fold)   -> H=2.8050  p=0.5910  (no significativo)
+    MinMax Scaling             + Sin balanceo         -> H=11.5030  p=0.0215  (SIGNIFICATIVO)
+    Z-score Standardization    + Sin balanceo         -> H=7.5882  p=0.1079  (no significativo)
+  La diferencia entre algoritmos (Kruskal-Wallis) fue significativa en 1
+  de las 4 condiciones (MinMax + Sin SMOTE), con tamaño de efecto grande,
+  aunque ningún par sobrevivió la corrección de Bonferroni en el post hoc.
+
+  Complemento -- Prueba de Friedman (folds pareados, Demšar 2006): al
+  aprovechar que el Fold N es la MISMA partición para los 5 algoritmos,
+  Friedman tiene más potencia que Kruskal-Wallis en este diseño:
+    MinMax Scaling             + Sin balanceo         -> chi²=10.9011  p=0.0277  (SIGNIFICATIVO)
+    MinMax Scaling             + SMOTE (intra-fold)   -> chi²=11.4889  p=0.0216  (SIGNIFICATIVO)
+    Z-score Standardization    + Sin balanceo         -> chi²=10.4468  p=0.0335  (SIGNIFICATIVO)
+    Z-score Standardization    + SMOTE (intra-fold)   -> chi²=10.5745  p=0.0318  (SIGNIFICATIVO)
+  Friedman fue significativo en 4 de las 4 condiciones (vs. 1 de 4 con Kruskal-Wallis) -- evidencia más consistente de que sí
+  existen diferencias reales entre algoritmos.
+  Pares con diferencia significativa (Nemenyi post hoc):
+    MinMax Scaling + SMOTE (intra-fold): SVM vs XGBoost (p=0.0460)
+    Z-score Standardization + SMOTE (intra-fold): LightGBM vs SVM (p=0.0377)
+
+FASE 7B — ANÁLISIS EXPLORATORIO DE CONDICIONES DE CONTROL
+---------------------------------------------------------------------------
+  Qué se hizo: Normalización (MinMax vs Z-score, muestras PAREADAS por
+  fold) con Wilcoxon signed-rank, y Balanceo (Con vs Sin SMOTE, muestras
+  INDEPENDIENTES) con Mann-Whitney U, cada uno con su tamaño de efecto
+  (r por aproximación z/√n para Wilcoxon; correlación biserial por rangos
+  para Mann-Whitney).
+  Resultado:
+    MinMax Scaling (SMOTE) vs Z-score Standardization (SMOTE) (Wilcoxon signed-rank): W=347.00  p=0.945710  (sin diferencia detectable)  |  r=-0.0112 (Tamaño del efecto: insignificante (< 0.10))
+    Con SMOTE (FASE5) vs Sin SMOTE (FASE6) (Mann-Whitney U): U=7753.00  p=0.000000  (diferencia detectable)  |  r=-0.5506 (Tamaño del efecto: grande (~0.50 o más))
+
+FASE 7C — REGRESIÓN BETA (modelo conjunto con interacciones)
+---------------------------------------------------------------------------
+  Qué se hizo: modelo de Regresión Beta (Ferrari & Cribari-Neto, 2004)
+  sobre los 200 casos completos en UN SOLO modelo, con interacción
+  Algoritmo:Balanceo, para detectar si el efecto de SMOTE depende del
+  algoritmo -- algo que las pruebas separadas de Fase 7 no pueden mostrar.
+  Pseudo R² (McFadden) = 0.3345
+  Resultado:
+    Balanceo como predictor principal: significativo (coef=-0.7694)
+    Interacción Algoritmo:Balanceo SIGNIFICATIVA en:
+      Random Forest: coef=0.4891  p=0.0107
+      XGBoost: coef=0.5182  p=0.0068
+      LightGBM: coef=0.5808  p=0.0024
+    Esto indica que el efecto de SMOTE SÍ depende de qué algoritmo se
+    use -- Random Forest, XGBoost y LightGBM son relativamente más
+    robustos a la ausencia de SMOTE que Regresión Logística y SVM.
+
+FASE 8 — VALIDACIÓN EXTERNA (Frankfurt)
+---------------------------------------------------------------------------
+  Qué se hizo: se identificó la mejor configuración por Recall promedio
+  (SVM + MinMax Scaling + SMOTE (intra-fold), Recall CV=0.7650), se reentrenó con PIDD
+  completo (768 casos), y se evaluó sobre Frankfurt (2000 casos) sin
+  reentrenar.
+  Resultado: Recall=0.8450, Accuracy=0.8040, F1=0.7468, AUC-ROC=0.8811. El modelo generalizó
+  bien a datos externos (Recall en Frankfurt superior al de validación
+  cruzada en PIDD), sin señales evidentes de sobreajuste.
+
+FASE 9 — VISUALIZACIONES FINALES
+---------------------------------------------------------------------------
+  Qué se hizo: heatmap de Recall por las 20 configuraciones, boxplot de
+  Recall por algoritmo, matriz de confusión agregada de PIDD (mejor
+  configuración) y matriz de confusión de Frankfurt.
+  Resultado: 4 gráficas generadas en graficas/fase9_finales/.
+
+FASE 10 — EXPORTACIÓN FINAL
+---------------------------------------------------------------------------
+  Qué se hizo: verificación de requirements.txt, CSV definitivos, los 7 documentos Word esperados y el modelo
+  final serializado. Generación de este resumen general.
+  Resultado: 201 casos totales en registro_experimental (200 de validación cruzada + 1 de validación externa).
+
+===========================================================================
+  RANKING FINAL — LAS 20 CONFIGURACIONES POR RECALL PROMEDIO
+===========================================================================
+   1. SVM-MM-SM    SVM                    MinMax Scaling             SMOTE (intra-fold)     Recall=0.7650 (±0.1086) — Desempeño aceptable
+   2. SVM-ZS-SM    SVM                    Z-score Standardization    SMOTE (intra-fold)     Recall=0.7422 (±0.0871) — Desempeño aceptable
+   3. RL-ZS-SM     Regresión Logística    Z-score Standardization    SMOTE (intra-fold)     Recall=0.7166 (±0.1157) — Desempeño aceptable
+   4. RL-MM-SM     Regresión Logística    MinMax Scaling             SMOTE (intra-fold)     Recall=0.7091 (±0.1150) — Desempeño aceptable
+   5. RF-ZS-SM     Random Forest          Z-score Standardization    SMOTE (intra-fold)     Recall=0.6973 (±0.0925) — Desempeño pobre
+   6. XGB-ZS-SM    XGBoost                Z-score Standardization    SMOTE (intra-fold)     Recall=0.6896 (±0.1083) — Desempeño pobre
+   7. RF-MM-SM     Random Forest          MinMax Scaling             SMOTE (intra-fold)     Recall=0.6823 (±0.0716) — Desempeño pobre
+   8. XGB-MM-SM    XGBoost                MinMax Scaling             SMOTE (intra-fold)     Recall=0.6785 (±0.1190) — Desempeño pobre
+   9. LGBM-ZS-SM   LightGBM               Z-score Standardization    SMOTE (intra-fold)     Recall=0.6708 (±0.1066) — Desempeño pobre
+  10. LGBM-MM-SM   LightGBM               MinMax Scaling             SMOTE (intra-fold)     Recall=0.6707 (±0.1080) — Desempeño pobre
+  11. LGBM-MM-NS   LightGBM               MinMax Scaling             Sin balanceo           Recall=0.6301 (±0.0804) — Desempeño pobre
+  12. LGBM-ZS-NS   LightGBM               Z-score Standardization    Sin balanceo           Recall=0.6296 (±0.0957) — Desempeño pobre
+  13. RF-MM-NS     Random Forest          MinMax Scaling             Sin balanceo           Recall=0.6268 (±0.0937) — Desempeño pobre
+  14. XGB-MM-NS    XGBoost                MinMax Scaling             Sin balanceo           Recall=0.6264 (±0.1252) — Desempeño pobre
+  15. XGB-ZS-NS    XGBoost                Z-score Standardization    Sin balanceo           Recall=0.6264 (±0.1252) — Desempeño pobre
+  16. RF-ZS-NS     Random Forest          Z-score Standardization    Sin balanceo           Recall=0.6231 (±0.0911) — Desempeño pobre
+  17. RL-ZS-NS     Regresión Logística    Z-score Standardization    Sin balanceo           Recall=0.5563 (±0.0908) — Desempeño pobre
+  18. SVM-ZS-NS    SVM                    Z-score Standardization    Sin balanceo           Recall=0.5373 (±0.0727) — Desempeño pobre
+  19. RL-MM-NS     Regresión Logística    MinMax Scaling             Sin balanceo           Recall=0.5303 (±0.0773) — Desempeño pobre
+  20. SVM-MM-NS    SVM                    MinMax Scaling             Sin balanceo           Recall=0.5299 (±0.0696) — Desempeño pobre
+
+===========================================================================
+  FIN DEL RESUMEN GENERAL
+===========================================================================

@@ -1,0 +1,47 @@
+=================================================================
+  REPORTE PILOTO — FASE 4
+  Tesis: Comparación de algoritmos ML / Diabetes Tipo 2
+  Investigador: Fredy Edgardo Castellon Osorto
+  Fecha y hora: 2026-06-30 10:22:00
+  Configuración: SVM + MinMax + SMOTE — k=2 folds
+=================================================================
+
+=================================================================
+  1. CARGANDO DATASET PIDD
+=================================================================
+  [OK] 768 muestras × 8 características
+  [OK] Clases → 0: 500  1: 268
+
+=================================================================
+  2. INICIALIZANDO FRELogger
+=================================================================
+  [OK] FRELogger inicializado (MySQL + CSV + Word)
+
+=================================================================
+  3. EJECUTANDO PIPELINE PILOTO
+=================================================================
+  Fold 1/2 → Recall=0.6866  F1=0.6619  AUC=0.8281  Tiempo=0.11s  Caso_ID=1
+  Fold 2/2 → Recall=0.7239  F1=0.6599  AUC=0.8130  Tiempo=0.06s  Caso_ID=2
+  [OK] FRELogger cerrado correctamente
+
+=================================================================
+  4. RESUMEN DEL PILOTO
+=================================================================
+  Casos registrados : 2
+  Recall promedio   : 0.7052
+  F1 promedio       : 0.6609
+  AUC promedio      : 0.8206
+
+  Salidas generadas:
+    MySQL      → tabla registro_experimental (2 filas PILOTO)
+    CSV        → resultados/csv/fre_casos.csv
+    Word       → resultados/fichas_word/FRE_Piloto.docx
+    Reporte    → resumenes/fase4_piloto/reporte_piloto.txt
+
+  Pipeline anti-leakage verificado:
+    Imputer  → fit en train, transform en test  [OK]
+    Scaler   → fit en train, transform en test  [OK]
+    SMOTE    → solo en train                    [OK]
+
+  Puede confirmar 'Fase 4 confirmada, sigue'.
+=================================================================

@@ -1,0 +1,65 @@
+=================================================================
+  REPORTE FASE 7D — ANÁLISIS ESTADÍSTICO COMPLEMENTARIO
+  Tesis: Comparación de algoritmos ML / Diabetes Tipo 2
+  Investigador: Fredy Edgardo Castellon Osorto
+  Fecha y hora: 2026-07-16 00:18:32
+  NOTA: fase complementaria, NO reemplaza ni modifica Fase 7/7B/7C/8.
+  Fuente de datos: fre_casos.csv y resultados_estadisticos.csv
+  (no se lee ni se escribe en registro_experimental ni en
+  resultados_estadisticos, ni en MySQL ni en CSV).
+=================================================================
+
+=================================================================
+  1. ESTADÍSTICA DESCRIPTIVA GLOBAL (n=200)
+=================================================================
+  Recall: n=200 | Media=0.6469 | Mediana=0.6667 | DE=0.1158 | Min=0.4074 | Max=0.9630 | Q1=0.5556 | Q3=0.7407
+  Accuracy: n=200 | Media=0.7549 | Mediana=0.7532 | DE=0.0473 | Min=0.6447 | Max=0.8961 | Q1=0.7237 | Q3=0.7922
+  Precisión: n=200 | Media=0.6583 | Mediana=0.6414 | DE=0.0898 | Min=0.4783 | Max=0.9333 | Q1=0.6000 | Q3=0.7143
+  F1-Score: n=200 | Media=0.6452 | Mediana=0.6531 | DE=0.0758 | Min=0.4490 | Max=0.8462 | Q1=0.5963 | Q3=0.7022
+  AUC-ROC: n=200 | Media=0.8205 | Mediana=0.8276 | DE=0.0494 | Min=0.6869 | Max=0.9289 | Q1=0.7915 | Q3=0.8461
+
+=================================================================
+  2. KOLMOGOROV-SMIRNOV CON LILLIEFORS (normalidad global, n=200, Recall)
+=================================================================
+  D=0.1128   p-valor=0.001000   alfa=0.05
+  Se rechaza la normalidad de la distribución global de Recall (mezcla de los 5 algoritmos, n=200). Complementario/descriptivo -- no reemplaza la justificación ya existente de usar pruebas no paramétricas (Fase 7, basada en tamaño de muestra pequeño por grupo, n=10), dado que aquí se prueba la mezcla completa y no cada grupo por separado. Este resultado no contradice ni reemplaza los 20 Shapiro-Wilk por grupo ya realizados en Fase 7 (Shapiro-Wilk evalúa cada uno de los 5 algoritmos por separado dentro de cada una de las 4 combinaciones, n=10 cada uno).
+
+=================================================================
+  3. LEVENE — HOMOGENEIDAD DE VARIANZAS (5 algoritmos, 4 combinaciones)
+=================================================================
+  MinMax Scaling + SMOTE (intra-fold): W=0.4170  p-valor=0.7955  (varianzas homogéneas)
+  Z-score Standardization + SMOTE (intra-fold): W=0.2236  p-valor=0.9238  (varianzas homogéneas)
+  MinMax Scaling + Sin balanceo: W=1.9379  p-valor=0.1205  (varianzas homogéneas)
+  Z-score Standardization + Sin balanceo: W=1.2106  p-valor=0.3196  (varianzas homogéneas)
+
+=================================================================
+  4. KENDALL'S W — TAMAÑO DE EFECTO DE FRIEDMAN
+=================================================================
+  MinMax Scaling + SMOTE (intra-fold): Kendall's W=0.2872 (efecto moderado (0.1 - 0.3)), calculado a partir de Chi²=11.4889 (Friedman, Fase 7), n=10 folds, k=5 algoritmos.
+  Z-score Standardization + SMOTE (intra-fold): Kendall's W=0.2644 (efecto moderado (0.1 - 0.3)), calculado a partir de Chi²=10.5745 (Friedman, Fase 7), n=10 folds, k=5 algoritmos.
+  MinMax Scaling + Sin balanceo: Kendall's W=0.2725 (efecto moderado (0.1 - 0.3)), calculado a partir de Chi²=10.9011 (Friedman, Fase 7), n=10 folds, k=5 algoritmos.
+  Z-score Standardization + Sin balanceo: Kendall's W=0.2612 (efecto moderado (0.1 - 0.3)), calculado a partir de Chi²=10.4468 (Friedman, Fase 7), n=10 folds, k=5 algoritmos.
+
+=================================================================
+  5. DELTA DE GENERALIZACIÓN (Recall interno CV vs externo Frankfurt)
+=================================================================
+  Configuración ganadora: SVM-MM-SM. Recall interno (CV, media 10 folds)=0.7650; Recall externo (Frankfurt)=0.8450; Delta (externo - interno)=+0.0801. IC 95% bootstrap del Recall externo (n_boot=10000, sobre VP=578/FN=106): [0.8173, 0.8713]. El signo positivo indica que el Recall fue mayor en la validación externa (Frankfurt) que en la validación cruzada interna (PIDD) -- es decir, el modelo generalizó bien, sin señales de sobreajuste al conjunto de entrenamiento.
+
+=================================================================
+  RESULTADO FINAL
+=================================================================
+  Fase 7D completada.
+
+  Salidas generadas:
+    MySQL      → analisis_complementario (tabla nueva)
+    CSV        → resultados/csv/resultados_complementarios.csv (archivo nuevo)
+    Reporte    → resumenes/fase7d_analisis_complementario/reporte_fase7d.txt
+    Gráficas   → graficas/fase7d_analisis_complementario/
+                 histograma_normalidad_recall.png
+                 kendall_w_por_combinacion.png
+                 delta_generalizacion.png
+
+  No se modificó registro_experimental, resultados_estadisticos, regresion_beta, ni el código de fase7/7B/7C/8.
+
+  Puede confirmar 'Fase 7D confirmada, sigue'.
+=================================================================

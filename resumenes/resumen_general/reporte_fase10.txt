@@ -1,0 +1,40 @@
+=================================================================
+  REPORTE FASE 10 — EXPORTACIÓN FINAL
+  Tesis: Comparación de algoritmos ML / Diabetes Tipo 2
+  Investigador: Fredy Edgardo Castellon Osorto
+  Fecha y hora: 2026-07-15 22:23:46
+=================================================================
+
+=================================================================
+  1. VERIFICACIONES
+=================================================================
+  [OK] requirements.txt
+  [OK] resultados/csv/fre_casos.csv
+  [OK] resultados/csv/resumen_configuracion.csv
+  [OK] resultados/csv/resultados_estadisticos.csv
+  [OK] resultados/csv/regresion_beta.csv
+  [OK] resultados/fichas_word/FRE_Piloto.docx
+  [OK] resultados/fichas_word/FRE_RL.docx
+  [OK] resultados/fichas_word/FRE_SVM.docx
+  [OK] resultados/fichas_word/FRE_RF.docx
+  [OK] resultados/fichas_word/FRE_XGBoost.docx
+  [OK] resultados/fichas_word/FRE_LightGBM.docx
+  [OK] resultados/fichas_word/FRE_Validacion_Externa.docx
+  [OK] modelos/modelo_final.pkl
+  [OK] C:\Users\DELL\Desktop\TesisProyectoInvestigacion\resumenes\resumen_general\resumen_experimento_completo.txt
+  [OK] C:\Users\DELL\Desktop\TesisProyectoInvestigacion\resumenes\resumen_general\resultados_capitulo_IV.txt
+
+=================================================================
+  RESULTADO FINAL
+=================================================================
+  Fase 10 completada — EXPERIMENTO COMPLETO.
+
+  Documentos Word faltantes: ninguno
+
+  Salidas generadas:
+    resumenes/resumen_general/resumen_experimento_completo.txt
+    resumenes/resumen_general/resultados_capitulo_IV.txt
+    resumenes/resumen_general/reporte_fase10.txt
+
+  Puede confirmar 'Experimento completo'.
+=================================================================
