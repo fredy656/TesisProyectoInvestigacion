@@ -4,7 +4,7 @@
 # Investigador: Fredy Edgardo Castellon Osorto
 # Universidad Nacional Autónoma de Honduras — Campus Choluteca
 # =============================================================================
-# Genera 8 gráficas y un reporte textual de ambos datasets (PIDD y Frankfurt).
+# Genera 4 gráficas y un reporte textual de ambos datasets (PIDD y Frankfurt).
 # No realiza ningún preprocesamiento — solo análisis exploratorio sobre datos crudos.
 # =============================================================================
 
@@ -12,7 +12,6 @@ import os
 import sys
 import datetime
 import pandas as pd
-import numpy as np
 import matplotlib
 matplotlib.use("Agg")          # sin ventana gráfica, solo guarda archivos
 import matplotlib.pyplot as plt
@@ -143,30 +142,6 @@ def grafica_ceros_biologicos(df, nombre_dataset, archivo):
     print(f"  [OK] {os.path.basename(archivo)}")
 
 
-def grafica_correlacion(df, nombre_dataset, archivo, method="pearson"):
-    """Gráfica 5/6 (Pearson) o 7/8 (Spearman) — mapa de calor de
-    correlaciones entre las 8 variables predictoras. `method` se reenvía
-    directo a pandas .corr() -- "pearson" (lineal) o "spearman" (por
-    rangos, no paramétrica, más robusta ante variables asimétricas como
-    Insulin o DiabetesPedigreeFunction)."""
-    corr = df.corr(numeric_only=True, method=method).round(2)
-
-    etiqueta_metodo = "Pearson" if method == "pearson" else "Spearman"
-
-    fig, ax = plt.subplots(figsize=(8, 6))
-    mask = np.triu(np.ones_like(corr, dtype=bool), k=1)
-    sns.heatmap(corr, annot=True, fmt=".2f", cmap="coolwarm",
-                center=0, linewidths=0.5, linecolor="white",
-                mask=False, ax=ax, annot_kws={"size": 8})
-    ax.set_title(f"Mapa de Correlaciones ({etiqueta_metodo}) — {nombre_dataset}",
-                 fontsize=13, fontweight="bold", pad=14)
-    plt.xticks(rotation=45, ha="right", fontsize=9)
-    plt.yticks(rotation=0, fontsize=9)
-    plt.tight_layout()
-    plt.savefig(archivo, dpi=150, bbox_inches="tight")
-    plt.close()
-    print(f"  [OK] {os.path.basename(archivo)}")
-
 
 # ---------------------------------------------------------------------------
 # Main
@@ -231,35 +206,11 @@ def main():
         df_frankfurt, "Frankfurt",
         os.path.join(RUTA_GRAFICAS, "g4_ceros_biologicos_frankfurt.png"))
 
-    grafica_correlacion(
-        df_pidd, "PIDD",
-        os.path.join(RUTA_GRAFICAS, "g5_correlacion_pidd.png"))
-
-    grafica_correlacion(
-        df_frankfurt, "Frankfurt",
-        os.path.join(RUTA_GRAFICAS, "g6_correlacion_frankfurt.png"))
-
-    # g7/g8 -- Spearman (no paramétrica), adicional a g5/g6 (Pearson).
-    # No reemplaza ni modifica g5/g6, que quedan intactas.
-    grafica_correlacion(
-        df_pidd, "PIDD",
-        os.path.join(RUTA_GRAFICAS, "g7_correlacion_spearman_pidd.png"),
-        method="spearman")
-
-    grafica_correlacion(
-        df_frankfurt, "Frankfurt",
-        os.path.join(RUTA_GRAFICAS, "g8_correlacion_spearman_frankfurt.png"),
-        method="spearman")
-
     graficas_generadas = [
         "g1_distribucion_clases_pidd.png",
         "g2_distribucion_clases_frankfurt.png",
         "g3_ceros_biologicos_pidd.png",
         "g4_ceros_biologicos_frankfurt.png",
-        "g5_correlacion_pidd.png",
-        "g6_correlacion_frankfurt.png",
-        "g7_correlacion_spearman_pidd.png",
-        "g8_correlacion_spearman_frankfurt.png",
     ]
     lineas_reporte.append(f"\n  Carpeta: {RUTA_GRAFICAS}")
     for g in graficas_generadas:

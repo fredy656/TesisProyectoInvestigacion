@@ -45,11 +45,8 @@ FASE 2 — Exploración de Datos (EDA)
 
   Qué hace : Analiza estructura, tipos, valores faltantes
              (ceros biológicos) y distribución de clases
-             de ambos datasets. Incluye mapas de correlación de las 8
-             variables predictoras en Pearson (g5/g6) Y Spearman (g7/g8,
-             no paramétrica -- más robusta ante variables asimétricas
-             como Insulin o DiabetesPedigreeFunction; no reemplaza g5/g6).
-  Salida   : graficas/fase2_eda/  (8 gráficas .png)
+             de ambos datasets.
+  Salida   : graficas/fase2_eda/  (4 gráficas .png)
              resumenes/fase2_eda/reporte_eda.txt
   Confirmar: "Fase 2 confirmada, sigue"
 

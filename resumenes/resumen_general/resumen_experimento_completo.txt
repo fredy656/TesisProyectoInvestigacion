@@ -3,7 +3,7 @@
   Tesis: Comparación de algoritmos ML / Diabetes Tipo 2
   Investigador: Fredy Edgardo Castellon Osorto
   UNAH — Campus Choluteca
-  Generado: 2026-07-15 22:23:46
+  Generado: 2026-07-23 21:29:10
 ===========================================================================
 
 FASE 0 — VERIFICACIÓN DEL ENTORNO
@@ -22,8 +22,7 @@ FASE 1 — INSTALACIÓN DE DEPENDENCIAS
 FASE 2 — ANÁLISIS EXPLORATORIO DE DATOS (EDA)
 ---------------------------------------------------------------------------
   Qué se hizo: análisis de estructura, tipos, distribución de clases y
-  ceros biológicos de ambos datasets crudos, incluyendo correlación de
-  las 8 variables predictoras en Pearson y Spearman. 8 gráficas generadas.
+  ceros biológicos de ambos datasets crudos. 4 gráficas generadas.
   Resultado: PIDD 768 filas (65% no diabético / 35% diabético);
   Frankfurt 2000 filas (65.8% / 34.2%). Ceros biológicos detectados en
   Glucose, BloodPressure, SkinThickness, Insulin y BMI en ambos datasets.

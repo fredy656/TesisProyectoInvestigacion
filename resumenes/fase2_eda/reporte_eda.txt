@@ -2,7 +2,7 @@
   REPORTE EDA — FASE 2
   Tesis: Comparación de algoritmos ML / Diabetes Tipo 2
   Investigador: Fredy Edgardo Castellon Osorto
-  Fecha y hora: 2026-07-15 22:20:01
+  Fecha y hora: 2026-07-23 21:28:06
 =================================================================
 
 =================================================================
@@ -108,16 +108,12 @@
   [OK] g2_distribucion_clases_frankfurt.png
   [OK] g3_ceros_biologicos_pidd.png
   [OK] g4_ceros_biologicos_frankfurt.png
-  [OK] g5_correlacion_pidd.png
-  [OK] g6_correlacion_frankfurt.png
-  [OK] g7_correlacion_spearman_pidd.png
-  [OK] g8_correlacion_spearman_frankfurt.png
 
 =================================================================
   RESULTADO FINAL
 =================================================================
   EDA completado correctamente.
-  Gráficas generadas : 8  →  graficas/fase2_eda/
+  Gráficas generadas : 4  →  graficas/fase2_eda/
   Reporte guardado   : resumenes/fase2_eda/reporte_eda.txt
   Puede confirmar 'Fase 2 confirmada, sigue'.
 =================================================================

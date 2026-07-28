@@ -2,14 +2,19 @@
   REPORTE FASE 7 — PRUEBA DE HIPÓTESIS PRINCIPAL (método corregido)
   Tesis: Comparación de algoritmos ML / Diabetes Tipo 2
   Investigador: Fredy Edgardo Castellon Osorto
-  Fecha y hora: 2026-07-15 07:11:59
-  Alfa = 0.05 en todas las pruebas (salvo Bonferroni post hoc)
+  Fecha y hora: 2026-07-23 20:57:04
+  Alfa = 0.05 nominal (Friedman ajustado a 0.0125 por Bonferroni
+  para el veredicto formal Hi/H0; Bonferroni post hoc aparte)
 
-  MÉTODO: 4 análisis de Kruskal-Wallis INDEPENDIENTES, uno por
-  cada combinación real Normalización x Balanceo. Cada uno usa
-  datos CRUDOS de registro_experimental (5 algoritmos x 10 folds
-  = 50 observaciones, n=10 por grupo) -- SIN promediar ni mezclar
-  ninguna condición experimental entre sí.
+  MÉTODO: la prueba de Friedman (folds pareados) es el CONTRASTE
+  PRINCIPAL de Hi/H0, corrido de forma independiente sobre cada
+  una de las 4 combinaciones reales Normalización x Balanceo,
+  con corrección de Bonferroni (α=0.0125). Kruskal-Wallis se
+  corre en paralelo como análisis exploratorio SECUNDARIO (nivel
+  nominal α=0.05, sin aprovechar el apareamiento por fold). Cada
+  uno usa datos CRUDOS de registro_experimental (5 algoritmos x
+  10 folds = 50 observaciones, n=10 por grupo) -- SIN promediar
+  ni mezclar ninguna condición experimental entre sí.
 =================================================================
 
 =================================================================
@@ -40,7 +45,8 @@
 
   --- 1.5 Prueba de Friedman (folds pareados, Demšar 2006) ---
     chi² = 11.4889   p-valor = 0.021586   alfa = 0.05
-    Resultado: Se RECHAZA H0 -- diferencia significativa entre algoritmos (folds pareados).
+    Resultado (nominal, α=0.05): Se RECHAZA H0 -- diferencia significativa entre algoritmos (folds pareados).
+    Resultado (formal, α=0.0125 Bonferroni): NO se rechaza H0 -- sin diferencia significativa (folds pareados).
 
   --- 1.6 Nemenyi post hoc (solo si Friedman fue significativo) ---
     LightGBM               vs Random Forest          | p=0.9999  -> Sin diferencia significativa
@@ -82,7 +88,8 @@
 
   --- 1.5 Prueba de Friedman (folds pareados, Demšar 2006) ---
     chi² = 10.5745   p-valor = 0.031787   alfa = 0.05
-    Resultado: Se RECHAZA H0 -- diferencia significativa entre algoritmos (folds pareados).
+    Resultado (nominal, α=0.05): Se RECHAZA H0 -- diferencia significativa entre algoritmos (folds pareados).
+    Resultado (formal, α=0.0125 Bonferroni): NO se rechaza H0 -- sin diferencia significativa (folds pareados).
 
   --- 1.6 Nemenyi post hoc (solo si Friedman fue significativo) ---
     LightGBM               vs Random Forest          | p=0.7502  -> Sin diferencia significativa
@@ -144,7 +151,8 @@
 
   --- 1.5 Prueba de Friedman (folds pareados, Demšar 2006) ---
     chi² = 10.9011   p-valor = 0.027698   alfa = 0.05
-    Resultado: Se RECHAZA H0 -- diferencia significativa entre algoritmos (folds pareados).
+    Resultado (nominal, α=0.05): Se RECHAZA H0 -- diferencia significativa entre algoritmos (folds pareados).
+    Resultado (formal, α=0.0125 Bonferroni): NO se rechaza H0 -- sin diferencia significativa (folds pareados).
 
   --- 1.6 Nemenyi post hoc (solo si Friedman fue significativo) ---
     LightGBM               vs Random Forest          | p=1.0000  -> Sin diferencia significativa
@@ -186,7 +194,8 @@
 
   --- 1.5 Prueba de Friedman (folds pareados, Demšar 2006) ---
     chi² = 10.4468   p-valor = 0.033538   alfa = 0.05
-    Resultado: Se RECHAZA H0 -- diferencia significativa entre algoritmos (folds pareados).
+    Resultado (nominal, α=0.05): Se RECHAZA H0 -- diferencia significativa entre algoritmos (folds pareados).
+    Resultado (formal, α=0.0125 Bonferroni): NO se rechaza H0 -- sin diferencia significativa (folds pareados).
 
   --- 1.6 Nemenyi post hoc (solo si Friedman fue significativo) ---
     LightGBM               vs Random Forest          | p=1.0000  -> Sin diferencia significativa
@@ -203,7 +212,14 @@
 =================================================================
   SÍNTESIS — COMPARACIÓN DE LOS 4 ANÁLISIS
 =================================================================
-  La diferencia entre algoritmos (Kruskal-Wallis) fue significativa en 1 de las 4 condiciones evaluadas:
+  FRIEDMAN (contraste PRINCIPAL, folds pareados) -- significativo a nivel nominal (α=0.05) en 4 de las 4 condiciones; a nivel formal corregido (α=0.0125 Bonferroni) en 0 de las 4:
+    MinMax Scaling + Con SMOTE             -> chi²=11.4889  p=0.0216  (nominal: SIGNIFICATIVO; Bonferroni: no significativo)
+    Z-score Standardization + Con SMOTE    -> chi²=10.5745  p=0.0318  (nominal: SIGNIFICATIVO; Bonferroni: no significativo)
+    MinMax Scaling + Sin SMOTE             -> chi²=10.9011  p=0.0277  (nominal: SIGNIFICATIVO; Bonferroni: no significativo)
+    Z-score Standardization + Sin SMOTE    -> chi²=10.4468  p=0.0335  (nominal: SIGNIFICATIVO; Bonferroni: no significativo)
+  Veredicto formal: NO se rechaza H0 (ningún valor p de Friedman sobrevive el umbral corregido de Bonferroni).
+
+  KRUSKAL-WALLIS (análisis exploratorio SECUNDARIO, nivel nominal α=0.05) -- significativo en 1 de las 4 condiciones evaluadas:
     MinMax Scaling + Con SMOTE             -> H=3.6479  p=0.4558  (no significativo)  ε²=0.0744 [mediano (~0.06)]
     Z-score Standardization + Con SMOTE    -> H=2.8050  p=0.5910  (no significativo)  ε²=0.0572 [pequeño (~0.01)]
     MinMax Scaling + Sin SMOTE             -> H=11.5030  p=0.0215  (SIGNIFICATIVO)  ε²=0.2348 [grande (~0.14 o más)]
@@ -221,7 +237,7 @@
   Fase 7 (método corregido) completada.
 
   Salidas generadas:
-    MySQL      → resultados_estadisticos (Fase='7', 4 análisis x (5 Shapiro-Wilk + 1 Kruskal-Wallis + 1 ε² + 1 Friedman + Mann-Whitney/biserial post hoc + Nemenyi, según aplique en cada análisis))
+    MySQL      → resultados_estadisticos (Fase='7', 4 análisis x (5 Shapiro-Wilk + 1 Kruskal-Wallis + 1 ε² + 1 Friedman [con Significativo_Bonferroni] + Mann-Whitney/biserial post hoc + Nemenyi, según aplique en cada análisis))
     CSV        → resultados/csv/resultados_estadisticos.csv
     Gráficas   → graficas/fase7_estadistico/
     Reporte    → resumenes/fase7_hipotesis/reporte_fase7.txt

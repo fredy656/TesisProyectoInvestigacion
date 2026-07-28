@@ -1,97 +1,97 @@
-ID,Fase,Prueba,Grupo_A,Grupo_B,Estadistico,P_valor,Alfa,Significativo,Interpretacion,Fecha_registro
-1,7,Shapiro-Wilk,LightGBM,,0.962389,0.81273644,0.0500,No,Distribución normal,2026-07-15 07:11:59
-2,7,Shapiro-Wilk,Random Forest,,0.926957,0.41863460,0.0500,No,Distribución normal,2026-07-15 07:11:59
-3,7,Shapiro-Wilk,Regresión Logística,,0.940627,0.56000913,0.0500,No,Distribución normal,2026-07-15 07:11:59
-4,7,Shapiro-Wilk,SVM,,0.950050,0.66909070,0.0500,No,Distribución normal,2026-07-15 07:11:59
-5,7,Shapiro-Wilk,XGBoost,,0.896661,0.20127970,0.0500,No,Distribución normal,2026-07-15 07:11:59
-6,7,Kruskal-Wallis,5 algoritmos,,3.647889,0.45575043,0.0500,No,Sin diferencia significativa entre algoritmos,2026-07-15 07:11:59
-7,7,Epsilon-cuadrado,5 algoritmos,,0.074447,,,,Tamaño del efecto: mediano (~0.06),2026-07-15 07:11:59
-8,7,Friedman,5 algoritmos,,11.488889,0.02158568,0.0500,Sí,Diferencia significativa entre algoritmos (folds pareados),2026-07-15 07:11:59
-9,7,Nemenyi,LightGBM,Random Forest,,0.99991022,0.0500,No,Sin diferencia significativa,2026-07-15 07:11:59
-10,7,Nemenyi,LightGBM,Regresión Logística,,0.82666454,0.0500,No,Sin diferencia significativa,2026-07-15 07:11:59
-11,7,Nemenyi,LightGBM,SVM,,0.08083088,0.0500,No,Sin diferencia significativa,2026-07-15 07:11:59
-12,7,Nemenyi,LightGBM,XGBoost,,0.99955073,0.0500,No,Sin diferencia significativa,2026-07-15 07:11:59
-13,7,Nemenyi,Random Forest,Regresión Logística,,0.88960540,0.0500,No,Sin diferencia significativa,2026-07-15 07:11:59
-14,7,Nemenyi,Random Forest,SVM,,0.11411195,0.0500,No,Sin diferencia significativa,2026-07-15 07:11:59
-15,7,Nemenyi,Random Forest,XGBoost,,0.99665968,0.0500,No,Sin diferencia significativa,2026-07-15 07:11:59
-16,7,Nemenyi,Regresión Logística,SVM,,0.57231619,0.0500,No,Sin diferencia significativa,2026-07-15 07:11:59
-17,7,Nemenyi,Regresión Logística,XGBoost,,0.70801270,0.0500,No,Sin diferencia significativa,2026-07-15 07:11:59
-18,7,Nemenyi,SVM,XGBoost,,0.04602821,0.0500,Sí,Diferencia significativa,2026-07-15 07:11:59
-19,7,Shapiro-Wilk,LightGBM,,0.869820,0.09948313,0.0500,No,Distribución normal,2026-07-15 07:11:59
-20,7,Shapiro-Wilk,Random Forest,,0.880643,0.13273093,0.0500,No,Distribución normal,2026-07-15 07:11:59
-21,7,Shapiro-Wilk,Regresión Logística,,0.927429,0.42308472,0.0500,No,Distribución normal,2026-07-15 07:11:59
-22,7,Shapiro-Wilk,SVM,,0.982378,0.97661530,0.0500,No,Distribución normal,2026-07-15 07:11:59
-23,7,Shapiro-Wilk,XGBoost,,0.905053,0.24870932,0.0500,No,Distribución normal,2026-07-15 07:11:59
-24,7,Kruskal-Wallis,5 algoritmos,,2.805017,0.59096699,0.0500,No,Sin diferencia significativa entre algoritmos,2026-07-15 07:11:59
-25,7,Epsilon-cuadrado,5 algoritmos,,0.057245,,,,Tamaño del efecto: pequeño (~0.01),2026-07-15 07:11:59
-26,7,Friedman,5 algoritmos,,10.574468,0.03178653,0.0500,Sí,Diferencia significativa entre algoritmos (folds pareados),2026-07-15 07:11:59
-27,7,Nemenyi,LightGBM,Random Forest,,0.75021676,0.0500,No,Sin diferencia significativa,2026-07-15 07:11:59
-28,7,Nemenyi,LightGBM,Regresión Logística,,0.35129451,0.0500,No,Sin diferencia significativa,2026-07-15 07:11:59
-29,7,Nemenyi,LightGBM,SVM,,0.03769607,0.0500,Sí,Diferencia significativa,2026-07-15 07:11:59
-30,7,Nemenyi,LightGBM,XGBoost,,0.98785747,0.0500,No,Sin diferencia significativa,2026-07-15 07:11:59
-31,7,Nemenyi,Random Forest,Regresión Logística,,0.96915159,0.0500,No,Sin diferencia significativa,2026-07-15 07:11:59
-32,7,Nemenyi,Random Forest,SVM,,0.48038601,0.0500,No,Sin diferencia significativa,2026-07-15 07:11:59
-33,7,Nemenyi,Random Forest,XGBoost,,0.95495486,0.0500,No,Sin diferencia significativa,2026-07-15 07:11:59
-34,7,Nemenyi,Regresión Logística,SVM,,0.85999105,0.0500,No,Sin diferencia significativa,2026-07-15 07:11:59
-35,7,Nemenyi,Regresión Logística,XGBoost,,0.66388846,0.0500,No,Sin diferencia significativa,2026-07-15 07:11:59
-36,7,Nemenyi,SVM,XGBoost,,0.13432148,0.0500,No,Sin diferencia significativa,2026-07-15 07:11:59
-37,7,Shapiro-Wilk,LightGBM,,0.941463,0.56940148,0.0500,No,Distribución normal,2026-07-15 07:11:59
-38,7,Shapiro-Wilk,Random Forest,,0.817027,0.02332763,0.0500,Sí,Distribución NO normal,2026-07-15 07:11:59
-39,7,Shapiro-Wilk,Regresión Logística,,0.738664,0.00259721,0.0500,Sí,Distribución NO normal,2026-07-15 07:11:59
-40,7,Shapiro-Wilk,SVM,,0.849854,0.05785647,0.0500,No,Distribución normal,2026-07-15 07:11:59
-41,7,Shapiro-Wilk,XGBoost,,0.937854,0.52939206,0.0500,No,Distribución normal,2026-07-15 07:11:59
-42,7,Kruskal-Wallis,5 algoritmos,,11.502992,0.02145641,0.0500,Sí,Diferencia significativa entre algoritmos,2026-07-15 07:11:59
-43,7,Epsilon-cuadrado,5 algoritmos,,0.234755,,,,Tamaño del efecto: grande (~0.14 o más),2026-07-15 07:11:59
-44,7,Mann-Whitney U,LightGBM,Random Forest,48.500000,0.93877032,0.0050,No,Sin diferencia significativa,2026-07-15 07:11:59
-45,7,Correlación biserial por rangos,LightGBM,Random Forest,0.030000,,,,Tamaño del efecto: insignificante (< 0.10),2026-07-15 07:11:59
-46,7,Mann-Whitney U,LightGBM,Regresión Logística,82.500000,0.01487083,0.0050,No,Sin diferencia significativa,2026-07-15 07:11:59
-47,7,Correlación biserial por rangos,LightGBM,Regresión Logística,-0.650000,,,,Tamaño del efecto: grande (~0.50 o más),2026-07-15 07:11:59
-48,7,Mann-Whitney U,LightGBM,SVM,84.000000,0.01016024,0.0050,No,Sin diferencia significativa,2026-07-15 07:11:59
-49,7,Correlación biserial por rangos,LightGBM,SVM,-0.680000,,,,Tamaño del efecto: grande (~0.50 o más),2026-07-15 07:11:59
-50,7,Mann-Whitney U,LightGBM,XGBoost,50.000000,1.00000000,0.0050,No,Sin diferencia significativa,2026-07-15 07:11:59
-51,7,Correlación biserial por rangos,LightGBM,XGBoost,0.000000,,,,Tamaño del efecto: insignificante (< 0.10),2026-07-15 07:11:59
-52,7,Mann-Whitney U,Random Forest,Regresión Logística,77.500000,0.03830208,0.0050,No,Sin diferencia significativa,2026-07-15 07:11:59
-53,7,Correlación biserial por rangos,Random Forest,Regresión Logística,-0.550000,,,,Tamaño del efecto: grande (~0.50 o más),2026-07-15 07:11:59
-54,7,Mann-Whitney U,Random Forest,SVM,77.500000,0.03935408,0.0050,No,Sin diferencia significativa,2026-07-15 07:11:59
-55,7,Correlación biserial por rangos,Random Forest,SVM,-0.550000,,,,Tamaño del efecto: grande (~0.50 o más),2026-07-15 07:11:59
-56,7,Mann-Whitney U,Random Forest,XGBoost,50.000000,1.00000000,0.0050,No,Sin diferencia significativa,2026-07-15 07:11:59
-57,7,Correlación biserial por rangos,Random Forest,XGBoost,0.000000,,,,Tamaño del efecto: insignificante (< 0.10),2026-07-15 07:11:59
-58,7,Mann-Whitney U,Regresión Logística,SVM,43.000000,0.61906057,0.0050,No,Sin diferencia significativa,2026-07-15 07:11:59
-59,7,Correlación biserial por rangos,Regresión Logística,SVM,0.140000,,,,Tamaño del efecto: pequeño (~0.10),2026-07-15 07:11:59
-60,7,Mann-Whitney U,Regresión Logística,XGBoost,26.000000,0.07313372,0.0050,No,Sin diferencia significativa,2026-07-15 07:11:59
-61,7,Correlación biserial por rangos,Regresión Logística,XGBoost,0.480000,,,,Tamaño del efecto: mediano (~0.30),2026-07-15 07:11:59
-62,7,Mann-Whitney U,SVM,XGBoost,26.000000,0.07148757,0.0050,No,Sin diferencia significativa,2026-07-15 07:11:59
-63,7,Correlación biserial por rangos,SVM,XGBoost,0.480000,,,,Tamaño del efecto: mediano (~0.30),2026-07-15 07:11:59
-64,7,Friedman,5 algoritmos,,10.901099,0.02769830,0.0500,Sí,Diferencia significativa entre algoritmos (folds pareados),2026-07-15 07:11:59
-65,7,Nemenyi,LightGBM,Random Forest,,0.99999435,0.0500,No,Sin diferencia significativa,2026-07-15 07:11:59
-66,7,Nemenyi,LightGBM,Regresión Logística,,0.21087650,0.0500,No,Sin diferencia significativa,2026-07-15 07:11:59
-67,7,Nemenyi,LightGBM,SVM,,0.21087650,0.0500,No,Sin diferencia significativa,2026-07-15 07:11:59
-68,7,Nemenyi,LightGBM,XGBoost,,0.99324710,0.0500,No,Sin diferencia significativa,2026-07-15 07:11:59
-69,7,Nemenyi,Random Forest,Regresión Logística,,0.18260777,0.0500,No,Sin diferencia significativa,2026-07-15 07:11:59
-70,7,Nemenyi,Random Forest,SVM,,0.18260777,0.0500,No,Sin diferencia significativa,2026-07-15 07:11:59
-71,7,Nemenyi,Random Forest,XGBoost,,0.98785747,0.0500,No,Sin diferencia significativa,2026-07-15 07:11:59
-72,7,Nemenyi,Regresión Logística,SVM,,1.00000000,0.0500,No,Sin diferencia significativa,2026-07-15 07:11:59
-73,7,Nemenyi,Regresión Logística,XGBoost,,0.43570822,0.0500,No,Sin diferencia significativa,2026-07-15 07:11:59
-74,7,Nemenyi,SVM,XGBoost,,0.43570822,0.0500,No,Sin diferencia significativa,2026-07-15 07:11:59
-75,7,Shapiro-Wilk,LightGBM,,0.905454,0.25120262,0.0500,No,Distribución normal,2026-07-15 07:11:59
-76,7,Shapiro-Wilk,Random Forest,,0.855782,0.06803417,0.0500,No,Distribución normal,2026-07-15 07:11:59
-77,7,Shapiro-Wilk,Regresión Logística,,0.880628,0.13267818,0.0500,No,Distribución normal,2026-07-15 07:11:59
-78,7,Shapiro-Wilk,SVM,,0.894796,0.19190408,0.0500,No,Distribución normal,2026-07-15 07:11:59
-79,7,Shapiro-Wilk,XGBoost,,0.937854,0.52939206,0.0500,No,Distribución normal,2026-07-15 07:11:59
-80,7,Kruskal-Wallis,5 algoritmos,,7.588161,0.10788399,0.0500,No,Sin diferencia significativa entre algoritmos,2026-07-15 07:11:59
-81,7,Epsilon-cuadrado,5 algoritmos,,0.154860,,,,Tamaño del efecto: grande (~0.14 o más),2026-07-15 07:11:59
-82,7,Friedman,5 algoritmos,,10.446809,0.03353763,0.0500,Sí,Diferencia significativa entre algoritmos (folds pareados),2026-07-15 07:11:59
-83,7,Nemenyi,LightGBM,Random Forest,,0.99999435,0.0500,No,Sin diferencia significativa,2026-07-15 07:11:59
-84,7,Nemenyi,LightGBM,Regresión Logística,,0.43570822,0.0500,No,Sin diferencia significativa,2026-07-15 07:11:59
-85,7,Nemenyi,LightGBM,SVM,,0.09633846,0.0500,No,Sin diferencia significativa,2026-07-15 07:11:59
-86,7,Nemenyi,LightGBM,XGBoost,,0.99665968,0.0500,No,Sin diferencia significativa,2026-07-15 07:11:59
-87,7,Nemenyi,Random Forest,Regresión Logística,,0.48038601,0.0500,No,Sin diferencia significativa,2026-07-15 07:11:59
-88,7,Nemenyi,Random Forest,SVM,,0.11411195,0.0500,No,Sin diferencia significativa,2026-07-15 07:11:59
-89,7,Nemenyi,Random Forest,XGBoost,,0.99860299,0.0500,No,Sin diferencia significativa,2026-07-15 07:11:59
-90,7,Nemenyi,Regresión Logística,SVM,,0.93707828,0.0500,No,Sin diferencia significativa,2026-07-15 07:11:59
-91,7,Nemenyi,Regresión Logística,XGBoost,,0.66388846,0.0500,No,Sin diferencia significativa,2026-07-15 07:11:59
-92,7,Nemenyi,SVM,XGBoost,,0.21087650,0.0500,No,Sin diferencia significativa,2026-07-15 07:11:59
-93,7B,Wilcoxon signed-rank,MinMax Scaling (SMOTE),Z-score Standardization (SMOTE),347.000000,0.94571008,0.0500,No,"Se observa un comportamiento similar en Recall entre normalizaciones, pareado por fold (Recall medio MinMax=0.7011, Z-score=0.7033); Z-score Standardization presenta el valor medio más alto, sin difer",2026-07-15 07:12:23
-94,7B,"Correlación r (Wilcoxon, z/√n)",MinMax Scaling (SMOTE),Z-score Standardization (SMOTE),-0.011195,,,,Tamaño del efecto: insignificante (< 0.10),2026-07-15 07:12:23
-95,7B,Mann-Whitney U,Con SMOTE (FASE5),Sin SMOTE (FASE6),7753.000000,0E-8,0.0500,Sí,"Se observa una diferencia en Recall entre condiciones de balanceo (Recall medio Con SMOTE=0.7022, Sin SMOTE=0.5916); SMOTE muestra un Recall medio mayor, diferencia estadísticamente detectable.",2026-07-15 07:12:24
-96,7B,Correlación biserial por rangos,Con SMOTE (FASE5),Sin SMOTE (FASE6),-0.550600,,,,Tamaño del efecto: grande (~0.50 o más),2026-07-15 07:12:24
+ID,Fase,Prueba,Normalizacion,Balanceo,Grupo_A,Grupo_B,Estadistico,P_valor,Alfa,Significativo,Significativo_Bonferroni,Interpretacion,Fecha_registro
+93,7B,Wilcoxon signed-rank,,,MinMax Scaling (SMOTE),Z-score Standardization (SMOTE),347.000000,0.94571008,0.0500,No,,"Se observa un comportamiento similar en Recall entre normalizaciones, pareado por fold (Recall medio MinMax=0.7011, Z-score=0.7033); Z-score Standardization presenta el valor medio más alto, sin difer",2026-07-15 07:12:23
+94,7B,"Correlación r (Wilcoxon, z/√n)",,,MinMax Scaling (SMOTE),Z-score Standardization (SMOTE),-0.011195,,,,,Tamaño del efecto: insignificante (< 0.10),2026-07-15 07:12:23
+95,7B,Mann-Whitney U,,,Con SMOTE (FASE5),Sin SMOTE (FASE6),7753.000000,0E-8,0.0500,Sí,,"Se observa una diferencia en Recall entre condiciones de balanceo (Recall medio Con SMOTE=0.7022, Sin SMOTE=0.5916); SMOTE muestra un Recall medio mayor, diferencia estadísticamente detectable.",2026-07-15 07:12:24
+96,7B,Correlación biserial por rangos,,,Con SMOTE (FASE5),Sin SMOTE (FASE6),-0.550600,,,,,Tamaño del efecto: grande (~0.50 o más),2026-07-15 07:12:24
+137,7,Shapiro-Wilk,MinMax Scaling,SMOTE (intra-fold),LightGBM,,0.962389,0.81273644,0.0500,No,,Distribución normal,2026-07-23 20:57:04
+138,7,Shapiro-Wilk,MinMax Scaling,SMOTE (intra-fold),Random Forest,,0.926957,0.41863460,0.0500,No,,Distribución normal,2026-07-23 20:57:04
+139,7,Shapiro-Wilk,MinMax Scaling,SMOTE (intra-fold),Regresión Logística,,0.940627,0.56000913,0.0500,No,,Distribución normal,2026-07-23 20:57:04
+140,7,Shapiro-Wilk,MinMax Scaling,SMOTE (intra-fold),SVM,,0.950050,0.66909070,0.0500,No,,Distribución normal,2026-07-23 20:57:04
+141,7,Shapiro-Wilk,MinMax Scaling,SMOTE (intra-fold),XGBoost,,0.896661,0.20127970,0.0500,No,,Distribución normal,2026-07-23 20:57:04
+142,7,Kruskal-Wallis,MinMax Scaling,SMOTE (intra-fold),5 algoritmos,,3.647889,0.45575043,0.0500,No,,Sin diferencia significativa entre algoritmos,2026-07-23 20:57:04
+143,7,Epsilon-cuadrado,MinMax Scaling,SMOTE (intra-fold),5 algoritmos,,0.074447,,,,,Tamaño del efecto: mediano (~0.06),2026-07-23 20:57:04
+144,7,Friedman,MinMax Scaling,SMOTE (intra-fold),5 algoritmos,,11.488889,0.02158568,0.0500,Sí,No,Diferencia significativa entre algoritmos (folds pareados),2026-07-23 20:57:04
+145,7,Nemenyi,MinMax Scaling,SMOTE (intra-fold),LightGBM,Random Forest,,0.99991022,0.0500,No,,Sin diferencia significativa,2026-07-23 20:57:04
+146,7,Nemenyi,MinMax Scaling,SMOTE (intra-fold),LightGBM,Regresión Logística,,0.82666454,0.0500,No,,Sin diferencia significativa,2026-07-23 20:57:04
+147,7,Nemenyi,MinMax Scaling,SMOTE (intra-fold),LightGBM,SVM,,0.08083088,0.0500,No,,Sin diferencia significativa,2026-07-23 20:57:04
+148,7,Nemenyi,MinMax Scaling,SMOTE (intra-fold),LightGBM,XGBoost,,0.99955073,0.0500,No,,Sin diferencia significativa,2026-07-23 20:57:04
+149,7,Nemenyi,MinMax Scaling,SMOTE (intra-fold),Random Forest,Regresión Logística,,0.88960540,0.0500,No,,Sin diferencia significativa,2026-07-23 20:57:04
+150,7,Nemenyi,MinMax Scaling,SMOTE (intra-fold),Random Forest,SVM,,0.11411195,0.0500,No,,Sin diferencia significativa,2026-07-23 20:57:04
+151,7,Nemenyi,MinMax Scaling,SMOTE (intra-fold),Random Forest,XGBoost,,0.99665968,0.0500,No,,Sin diferencia significativa,2026-07-23 20:57:04
+152,7,Nemenyi,MinMax Scaling,SMOTE (intra-fold),Regresión Logística,SVM,,0.57231619,0.0500,No,,Sin diferencia significativa,2026-07-23 20:57:04
+153,7,Nemenyi,MinMax Scaling,SMOTE (intra-fold),Regresión Logística,XGBoost,,0.70801270,0.0500,No,,Sin diferencia significativa,2026-07-23 20:57:04
+154,7,Nemenyi,MinMax Scaling,SMOTE (intra-fold),SVM,XGBoost,,0.04602821,0.0500,Sí,,Diferencia significativa,2026-07-23 20:57:04
+155,7,Shapiro-Wilk,Z-score Standardization,SMOTE (intra-fold),LightGBM,,0.869820,0.09948313,0.0500,No,,Distribución normal,2026-07-23 20:57:04
+156,7,Shapiro-Wilk,Z-score Standardization,SMOTE (intra-fold),Random Forest,,0.880643,0.13273093,0.0500,No,,Distribución normal,2026-07-23 20:57:04
+157,7,Shapiro-Wilk,Z-score Standardization,SMOTE (intra-fold),Regresión Logística,,0.927429,0.42308472,0.0500,No,,Distribución normal,2026-07-23 20:57:04
+158,7,Shapiro-Wilk,Z-score Standardization,SMOTE (intra-fold),SVM,,0.982378,0.97661530,0.0500,No,,Distribución normal,2026-07-23 20:57:04
+159,7,Shapiro-Wilk,Z-score Standardization,SMOTE (intra-fold),XGBoost,,0.905053,0.24870932,0.0500,No,,Distribución normal,2026-07-23 20:57:04
+160,7,Kruskal-Wallis,Z-score Standardization,SMOTE (intra-fold),5 algoritmos,,2.805017,0.59096699,0.0500,No,,Sin diferencia significativa entre algoritmos,2026-07-23 20:57:04
+161,7,Epsilon-cuadrado,Z-score Standardization,SMOTE (intra-fold),5 algoritmos,,0.057245,,,,,Tamaño del efecto: pequeño (~0.01),2026-07-23 20:57:04
+162,7,Friedman,Z-score Standardization,SMOTE (intra-fold),5 algoritmos,,10.574468,0.03178653,0.0500,Sí,No,Diferencia significativa entre algoritmos (folds pareados),2026-07-23 20:57:04
+163,7,Nemenyi,Z-score Standardization,SMOTE (intra-fold),LightGBM,Random Forest,,0.75021676,0.0500,No,,Sin diferencia significativa,2026-07-23 20:57:04
+164,7,Nemenyi,Z-score Standardization,SMOTE (intra-fold),LightGBM,Regresión Logística,,0.35129451,0.0500,No,,Sin diferencia significativa,2026-07-23 20:57:04
+165,7,Nemenyi,Z-score Standardization,SMOTE (intra-fold),LightGBM,SVM,,0.03769607,0.0500,Sí,,Diferencia significativa,2026-07-23 20:57:04
+166,7,Nemenyi,Z-score Standardization,SMOTE (intra-fold),LightGBM,XGBoost,,0.98785747,0.0500,No,,Sin diferencia significativa,2026-07-23 20:57:04
+167,7,Nemenyi,Z-score Standardization,SMOTE (intra-fold),Random Forest,Regresión Logística,,0.96915159,0.0500,No,,Sin diferencia significativa,2026-07-23 20:57:04
+168,7,Nemenyi,Z-score Standardization,SMOTE (intra-fold),Random Forest,SVM,,0.48038601,0.0500,No,,Sin diferencia significativa,2026-07-23 20:57:04
+169,7,Nemenyi,Z-score Standardization,SMOTE (intra-fold),Random Forest,XGBoost,,0.95495486,0.0500,No,,Sin diferencia significativa,2026-07-23 20:57:04
+170,7,Nemenyi,Z-score Standardization,SMOTE (intra-fold),Regresión Logística,SVM,,0.85999105,0.0500,No,,Sin diferencia significativa,2026-07-23 20:57:04
+171,7,Nemenyi,Z-score Standardization,SMOTE (intra-fold),Regresión Logística,XGBoost,,0.66388846,0.0500,No,,Sin diferencia significativa,2026-07-23 20:57:04
+172,7,Nemenyi,Z-score Standardization,SMOTE (intra-fold),SVM,XGBoost,,0.13432148,0.0500,No,,Sin diferencia significativa,2026-07-23 20:57:04
+173,7,Shapiro-Wilk,MinMax Scaling,Sin balanceo,LightGBM,,0.941463,0.56940148,0.0500,No,,Distribución normal,2026-07-23 20:57:04
+174,7,Shapiro-Wilk,MinMax Scaling,Sin balanceo,Random Forest,,0.817027,0.02332763,0.0500,Sí,,Distribución NO normal,2026-07-23 20:57:04
+175,7,Shapiro-Wilk,MinMax Scaling,Sin balanceo,Regresión Logística,,0.738664,0.00259721,0.0500,Sí,,Distribución NO normal,2026-07-23 20:57:04
+176,7,Shapiro-Wilk,MinMax Scaling,Sin balanceo,SVM,,0.849854,0.05785647,0.0500,No,,Distribución normal,2026-07-23 20:57:04
+177,7,Shapiro-Wilk,MinMax Scaling,Sin balanceo,XGBoost,,0.937854,0.52939206,0.0500,No,,Distribución normal,2026-07-23 20:57:04
+178,7,Kruskal-Wallis,MinMax Scaling,Sin balanceo,5 algoritmos,,11.502992,0.02145641,0.0500,Sí,,Diferencia significativa entre algoritmos,2026-07-23 20:57:04
+179,7,Epsilon-cuadrado,MinMax Scaling,Sin balanceo,5 algoritmos,,0.234755,,,,,Tamaño del efecto: grande (~0.14 o más),2026-07-23 20:57:04
+180,7,Mann-Whitney U,MinMax Scaling,Sin balanceo,LightGBM,Random Forest,48.500000,0.93877032,0.0050,No,,Sin diferencia significativa,2026-07-23 20:57:04
+181,7,Correlación biserial por rangos,MinMax Scaling,Sin balanceo,LightGBM,Random Forest,0.030000,,,,,Tamaño del efecto: insignificante (< 0.10),2026-07-23 20:57:04
+182,7,Mann-Whitney U,MinMax Scaling,Sin balanceo,LightGBM,Regresión Logística,82.500000,0.01487083,0.0050,No,,Sin diferencia significativa,2026-07-23 20:57:04
+183,7,Correlación biserial por rangos,MinMax Scaling,Sin balanceo,LightGBM,Regresión Logística,-0.650000,,,,,Tamaño del efecto: grande (~0.50 o más),2026-07-23 20:57:04
+184,7,Mann-Whitney U,MinMax Scaling,Sin balanceo,LightGBM,SVM,84.000000,0.01016024,0.0050,No,,Sin diferencia significativa,2026-07-23 20:57:04
+185,7,Correlación biserial por rangos,MinMax Scaling,Sin balanceo,LightGBM,SVM,-0.680000,,,,,Tamaño del efecto: grande (~0.50 o más),2026-07-23 20:57:04
+186,7,Mann-Whitney U,MinMax Scaling,Sin balanceo,LightGBM,XGBoost,50.000000,1.00000000,0.0050,No,,Sin diferencia significativa,2026-07-23 20:57:04
+187,7,Correlación biserial por rangos,MinMax Scaling,Sin balanceo,LightGBM,XGBoost,0.000000,,,,,Tamaño del efecto: insignificante (< 0.10),2026-07-23 20:57:04
+188,7,Mann-Whitney U,MinMax Scaling,Sin balanceo,Random Forest,Regresión Logística,77.500000,0.03830208,0.0050,No,,Sin diferencia significativa,2026-07-23 20:57:04
+189,7,Correlación biserial por rangos,MinMax Scaling,Sin balanceo,Random Forest,Regresión Logística,-0.550000,,,,,Tamaño del efecto: grande (~0.50 o más),2026-07-23 20:57:04
+190,7,Mann-Whitney U,MinMax Scaling,Sin balanceo,Random Forest,SVM,77.500000,0.03935408,0.0050,No,,Sin diferencia significativa,2026-07-23 20:57:04
+191,7,Correlación biserial por rangos,MinMax Scaling,Sin balanceo,Random Forest,SVM,-0.550000,,,,,Tamaño del efecto: grande (~0.50 o más),2026-07-23 20:57:04
+192,7,Mann-Whitney U,MinMax Scaling,Sin balanceo,Random Forest,XGBoost,50.000000,1.00000000,0.0050,No,,Sin diferencia significativa,2026-07-23 20:57:04
+193,7,Correlación biserial por rangos,MinMax Scaling,Sin balanceo,Random Forest,XGBoost,0.000000,,,,,Tamaño del efecto: insignificante (< 0.10),2026-07-23 20:57:04
+194,7,Mann-Whitney U,MinMax Scaling,Sin balanceo,Regresión Logística,SVM,43.000000,0.61906057,0.0050,No,,Sin diferencia significativa,2026-07-23 20:57:04
+195,7,Correlación biserial por rangos,MinMax Scaling,Sin balanceo,Regresión Logística,SVM,0.140000,,,,,Tamaño del efecto: pequeño (~0.10),2026-07-23 20:57:04
+196,7,Mann-Whitney U,MinMax Scaling,Sin balanceo,Regresión Logística,XGBoost,26.000000,0.07313372,0.0050,No,,Sin diferencia significativa,2026-07-23 20:57:04
+197,7,Correlación biserial por rangos,MinMax Scaling,Sin balanceo,Regresión Logística,XGBoost,0.480000,,,,,Tamaño del efecto: mediano (~0.30),2026-07-23 20:57:04
+198,7,Mann-Whitney U,MinMax Scaling,Sin balanceo,SVM,XGBoost,26.000000,0.07148757,0.0050,No,,Sin diferencia significativa,2026-07-23 20:57:04
+199,7,Correlación biserial por rangos,MinMax Scaling,Sin balanceo,SVM,XGBoost,0.480000,,,,,Tamaño del efecto: mediano (~0.30),2026-07-23 20:57:04
+200,7,Friedman,MinMax Scaling,Sin balanceo,5 algoritmos,,10.901099,0.02769830,0.0500,Sí,No,Diferencia significativa entre algoritmos (folds pareados),2026-07-23 20:57:04
+201,7,Nemenyi,MinMax Scaling,Sin balanceo,LightGBM,Random Forest,,0.99999435,0.0500,No,,Sin diferencia significativa,2026-07-23 20:57:04
+202,7,Nemenyi,MinMax Scaling,Sin balanceo,LightGBM,Regresión Logística,,0.21087650,0.0500,No,,Sin diferencia significativa,2026-07-23 20:57:04
+203,7,Nemenyi,MinMax Scaling,Sin balanceo,LightGBM,SVM,,0.21087650,0.0500,No,,Sin diferencia significativa,2026-07-23 20:57:04
+204,7,Nemenyi,MinMax Scaling,Sin balanceo,LightGBM,XGBoost,,0.99324710,0.0500,No,,Sin diferencia significativa,2026-07-23 20:57:04
+205,7,Nemenyi,MinMax Scaling,Sin balanceo,Random Forest,Regresión Logística,,0.18260777,0.0500,No,,Sin diferencia significativa,2026-07-23 20:57:04
+206,7,Nemenyi,MinMax Scaling,Sin balanceo,Random Forest,SVM,,0.18260777,0.0500,No,,Sin diferencia significativa,2026-07-23 20:57:04
+207,7,Nemenyi,MinMax Scaling,Sin balanceo,Random Forest,XGBoost,,0.98785747,0.0500,No,,Sin diferencia significativa,2026-07-23 20:57:04
+208,7,Nemenyi,MinMax Scaling,Sin balanceo,Regresión Logística,SVM,,1.00000000,0.0500,No,,Sin diferencia significativa,2026-07-23 20:57:04
+209,7,Nemenyi,MinMax Scaling,Sin balanceo,Regresión Logística,XGBoost,,0.43570822,0.0500,No,,Sin diferencia significativa,2026-07-23 20:57:04
+210,7,Nemenyi,MinMax Scaling,Sin balanceo,SVM,XGBoost,,0.43570822,0.0500,No,,Sin diferencia significativa,2026-07-23 20:57:04
+211,7,Shapiro-Wilk,Z-score Standardization,Sin balanceo,LightGBM,,0.905454,0.25120262,0.0500,No,,Distribución normal,2026-07-23 20:57:04
+212,7,Shapiro-Wilk,Z-score Standardization,Sin balanceo,Random Forest,,0.855782,0.06803417,0.0500,No,,Distribución normal,2026-07-23 20:57:04
+213,7,Shapiro-Wilk,Z-score Standardization,Sin balanceo,Regresión Logística,,0.880628,0.13267818,0.0500,No,,Distribución normal,2026-07-23 20:57:04
+214,7,Shapiro-Wilk,Z-score Standardization,Sin balanceo,SVM,,0.894796,0.19190408,0.0500,No,,Distribución normal,2026-07-23 20:57:04
+215,7,Shapiro-Wilk,Z-score Standardization,Sin balanceo,XGBoost,,0.937854,0.52939206,0.0500,No,,Distribución normal,2026-07-23 20:57:04
+216,7,Kruskal-Wallis,Z-score Standardization,Sin balanceo,5 algoritmos,,7.588161,0.10788399,0.0500,No,,Sin diferencia significativa entre algoritmos,2026-07-23 20:57:04
+217,7,Epsilon-cuadrado,Z-score Standardization,Sin balanceo,5 algoritmos,,0.154860,,,,,Tamaño del efecto: grande (~0.14 o más),2026-07-23 20:57:04
+218,7,Friedman,Z-score Standardization,Sin balanceo,5 algoritmos,,10.446809,0.03353763,0.0500,Sí,No,Diferencia significativa entre algoritmos (folds pareados),2026-07-23 20:57:04
+219,7,Nemenyi,Z-score Standardization,Sin balanceo,LightGBM,Random Forest,,0.99999435,0.0500,No,,Sin diferencia significativa,2026-07-23 20:57:04
+220,7,Nemenyi,Z-score Standardization,Sin balanceo,LightGBM,Regresión Logística,,0.43570822,0.0500,No,,Sin diferencia significativa,2026-07-23 20:57:04
+221,7,Nemenyi,Z-score Standardization,Sin balanceo,LightGBM,SVM,,0.09633846,0.0500,No,,Sin diferencia significativa,2026-07-23 20:57:04
+222,7,Nemenyi,Z-score Standardization,Sin balanceo,LightGBM,XGBoost,,0.99665968,0.0500,No,,Sin diferencia significativa,2026-07-23 20:57:04
+223,7,Nemenyi,Z-score Standardization,Sin balanceo,Random Forest,Regresión Logística,,0.48038601,0.0500,No,,Sin diferencia significativa,2026-07-23 20:57:04
+224,7,Nemenyi,Z-score Standardization,Sin balanceo,Random Forest,SVM,,0.11411195,0.0500,No,,Sin diferencia significativa,2026-07-23 20:57:04
+225,7,Nemenyi,Z-score Standardization,Sin balanceo,Random Forest,XGBoost,,0.99860299,0.0500,No,,Sin diferencia significativa,2026-07-23 20:57:04
+226,7,Nemenyi,Z-score Standardization,Sin balanceo,Regresión Logística,SVM,,0.93707828,0.0500,No,,Sin diferencia significativa,2026-07-23 20:57:04
+227,7,Nemenyi,Z-score Standardization,Sin balanceo,Regresión Logística,XGBoost,,0.66388846,0.0500,No,,Sin diferencia significativa,2026-07-23 20:57:04
+228,7,Nemenyi,Z-score Standardization,Sin balanceo,SVM,XGBoost,,0.21087650,0.0500,No,,Sin diferencia significativa,2026-07-23 20:57:04

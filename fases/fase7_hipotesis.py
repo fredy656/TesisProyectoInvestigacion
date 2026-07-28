@@ -4,14 +4,18 @@
 # Investigador: Fredy Edgardo Castellon Osorto
 # Universidad Nacional Autónoma de Honduras — Campus Choluteca
 # =============================================================================
-# MÉTODO CORREGIDO (v2): se descartó la versión anterior que promediaba
-# Recall entre MinMax+SMOTE y Z-score+SMOTE por fold — ese valor era
-# sintético, no correspondía a ninguna corrida real, y no era defendible
-# ante jurado.
+
 #
-# Ahora se corren 4 análisis de Kruskal-Wallis INDEPENDIENTES, uno por
-# cada combinación real de Normalización x Balanceo, usando SIEMPRE datos
-# crudos de registro_experimental — sin promediar ni mezclar nada:
+# La prueba de Friedman (folds pareados, Demšar 2006) es el CONTRASTE
+# PRINCIPAL de la hipótesis Hi/H0 de este estudio (ver Capítulo III,
+# apartado 3.5.2 de la tesis), aplicada de forma independiente sobre cada
+# una de las 4 combinaciones reales de Normalización x Balanceo, con
+# corrección de Bonferroni por las 4 comparaciones (α ajustado = 0.05/4 =
+# 0.0125). Kruskal-Wallis se corre en paralelo como ANÁLISIS EXPLORATORIO
+# SECUNDARIO (trata las observaciones como independientes, sin aprovechar
+# que los 5 algoritmos comparten las mismas particiones de fold) — se
+# reporta a nivel nominal (α=0.05) como referencia de tendencia, sin
+# sustituir el criterio de decisión formal basado en Friedman.
 #
 #   Análisis 1: MinMax Scaling            + Con SMOTE   (Run_ID='FASE5')
 #   Análisis 2: Z-score Standardization   + Con SMOTE   (Run_ID='FASE5')
@@ -20,8 +24,12 @@
 #
 # Cada análisis: 5 algoritmos x 10 folds = 50 observaciones, n=10 por
 # grupo (algoritmo). Los 4 análisis son independientes entre sí — cada
-# uno tiene su propio Shapiro-Wilk, Kruskal-Wallis, ε² y (si aplica)
-# Mann-Whitney post hoc con Bonferroni.
+# uno tiene su propio Shapiro-Wilk, Kruskal-Wallis (+ε² +Mann-Whitney post
+# hoc con Bonferroni si aplica), Friedman (+Kendall's W +Nemenyi post hoc
+# si aplica). La columna Significativo de cada fila de Friedman refleja el
+# criterio NOMINAL (α=0.05); la columna Significativo_Bonferroni refleja
+# el criterio FORMAL corregido (α=0.0125) que determina el veredicto
+# Hi/H0 reportado en el Capítulo IV.
 # =============================================================================
 
 import os
@@ -95,12 +103,17 @@ CREATE TABLE IF NOT EXISTS resultados_estadisticos (
 _COLUMNAS_ANALISIS = [
     ("Normalizacion", "VARCHAR(30) NULL"),
     ("Balanceo",       "VARCHAR(30) NULL"),
+    # Solo se puebla para las filas de Friedman: refleja el criterio
+    # FORMAL corregido por Bonferroni (α=0.05/4=0.0125), que es el que
+    # determina el veredicto Hi/H0 del Capítulo IV -- distinto de la
+    # columna Significativo, que refleja el criterio nominal (α=0.05).
+    ("Significativo_Bonferroni", "VARCHAR(5) NULL"),
 ]
 
 CSV_CAMPOS_RESULTADOS = [
     "ID", "Fase", "Prueba", "Normalizacion", "Balanceo", "Grupo_A", "Grupo_B",
-    "Estadistico", "P_valor", "Alfa", "Significativo", "Interpretacion",
-    "Fecha_registro",
+    "Estadistico", "P_valor", "Alfa", "Significativo", "Significativo_Bonferroni",
+    "Interpretacion", "Fecha_registro",
 ]
 
 
@@ -144,18 +157,19 @@ def preparar_tabla_resultados(cur):
 
 def guardar_resultado(cur, fase, prueba, normalizacion, balanceo, grupo_a,
                        grupo_b, estadistico, p_valor, alfa, significativo,
-                       interpretacion):
+                       interpretacion, significativo_bonferroni=None):
     timestamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     cur.execute("""
         INSERT INTO resultados_estadisticos
             (Fase, Prueba, Normalizacion, Balanceo, Grupo_A, Grupo_B,
-             Estadistico, P_valor, Alfa, Significativo, Interpretacion,
-             Fecha_registro)
-        VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
+             Estadistico, P_valor, Alfa, Significativo,
+             Significativo_Bonferroni, Interpretacion, Fecha_registro)
+        VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
     """, (fase, prueba, normalizacion, balanceo, grupo_a, grupo_b,
           None if estadistico is None else round(float(estadistico), 6),
           None if p_valor is None else round(float(p_valor), 8),
-          alfa, significativo, interpretacion, timestamp))
+          alfa, significativo, significativo_bonferroni, interpretacion,
+          timestamp))
 
 
 def exportar_resultados_csv():
@@ -367,13 +381,25 @@ def ejecutar_analisis(cur, analisis, lineas_reporte):
     friedman_stat, p_friedman = stats.friedmanchisquare(
         *[columnas_friedman[a] for a in nombres_grupos])
     friedman_significativo = p_friedman < ALFA
+    # Criterio FORMAL: Friedman es el contraste principal de Hi/H0 (Cap.
+    # III, 3.5.2), corregido por Bonferroni sobre las 4 combinaciones
+    # (α ajustado = 0.05/4 = 0.0125) -- este es el que determina el
+    # veredicto Hi/H0 reportado en el Capítulo IV, no el nominal de arriba.
+    alfa_bonferroni = ALFA / len(ANALISIS)
+    friedman_significativo_bonferroni = p_friedman < alfa_bonferroni
 
     linea = f"    chi² = {friedman_stat:.4f}   p-valor = {p_friedman:.6f}   alfa = {ALFA}"
     print(linea)
     lineas_reporte.append(linea)
-    linea = ("    Resultado: " +
+    linea = ("    Resultado (nominal, α=0.05): " +
              ("Se RECHAZA H0 -- diferencia significativa entre algoritmos "
               "(folds pareados)." if friedman_significativo else
+              "NO se rechaza H0 -- sin diferencia significativa (folds pareados)."))
+    print(linea)
+    lineas_reporte.append(linea)
+    linea = (f"    Resultado (formal, α={alfa_bonferroni:.4f} Bonferroni): " +
+             ("Se RECHAZA H0 -- diferencia significativa entre algoritmos "
+              "(folds pareados)." if friedman_significativo_bonferroni else
               "NO se rechaza H0 -- sin diferencia significativa (folds pareados)."))
     print(linea)
     lineas_reporte.append(linea)
@@ -384,7 +410,9 @@ def ejecutar_analisis(cur, analisis, lineas_reporte):
                        "Sí" if friedman_significativo else "No",
                        "Diferencia significativa entre algoritmos (folds pareados)"
                        if friedman_significativo else
-                       "Sin diferencia significativa entre algoritmos (folds pareados)")
+                       "Sin diferencia significativa entre algoritmos (folds pareados)",
+                       significativo_bonferroni=(
+                           "Sí" if friedman_significativo_bonferroni else "No"))
 
     # --- 1.6 Nemenyi post hoc (solo si Friedman fue significativo) ---
     lineas_reporte.append("")
@@ -426,6 +454,7 @@ def ejecutar_analisis(cur, analisis, lineas_reporte):
         "posthoc": resultados_posthoc,
         "friedman_stat": friedman_stat, "p_friedman": p_friedman,
         "friedman_significativo": friedman_significativo,
+        "friedman_significativo_bonferroni": friedman_significativo_bonferroni,
     }
 
 
@@ -505,13 +534,18 @@ def main():
         "  Tesis: Comparación de algoritmos ML / Diabetes Tipo 2",
         "  Investigador: Fredy Edgardo Castellon Osorto",
         f"  Fecha y hora: {timestamp}",
-        "  Alfa = 0.05 en todas las pruebas (salvo Bonferroni post hoc)",
+        "  Alfa = 0.05 nominal (Friedman ajustado a 0.0125 por Bonferroni",
+        "  para el veredicto formal Hi/H0; Bonferroni post hoc aparte)",
         "",
-        "  MÉTODO: 4 análisis de Kruskal-Wallis INDEPENDIENTES, uno por",
-        "  cada combinación real Normalización x Balanceo. Cada uno usa",
-        "  datos CRUDOS de registro_experimental (5 algoritmos x 10 folds",
-        "  = 50 observaciones, n=10 por grupo) -- SIN promediar ni mezclar",
-        "  ninguna condición experimental entre sí.",
+        "  MÉTODO: la prueba de Friedman (folds pareados) es el CONTRASTE",
+        "  PRINCIPAL de Hi/H0, corrido de forma independiente sobre cada",
+        "  una de las 4 combinaciones reales Normalización x Balanceo,",
+        "  con corrección de Bonferroni (α=0.0125). Kruskal-Wallis se",
+        "  corre en paralelo como análisis exploratorio SECUNDARIO (nivel",
+        "  nominal α=0.05, sin aprovechar el apareamiento por fold). Cada",
+        "  uno usa datos CRUDOS de registro_experimental (5 algoritmos x",
+        "  10 folds = 50 observaciones, n=10 por grupo) -- SIN promediar",
+        "  ni mezclar ninguna condición experimental entre sí.",
         "=" * 65,
     ]
     for l in encabezado:
@@ -541,10 +575,40 @@ def main():
         print(l)
     lineas_reporte.extend(bloque)
 
+    alfa_bonferroni_sintesis = ALFA / len(ANALISIS)
+    n_sig_friedman_nominal = sum(1 for r in resultados if r["friedman_significativo"])
+    n_sig_friedman_bonferroni = sum(
+        1 for r in resultados if r["friedman_significativo_bonferroni"])
+    linea = (f"  FRIEDMAN (contraste PRINCIPAL, folds pareados) -- "
+              f"significativo a nivel nominal (α=0.05) en "
+              f"{n_sig_friedman_nominal} de las 4 condiciones; a nivel "
+              f"formal corregido (α={alfa_bonferroni_sintesis:.4f} "
+              f"Bonferroni) en {n_sig_friedman_bonferroni} de las 4:")
+    print(linea)
+    lineas_reporte.append(linea)
+    for r in resultados:
+        sig_nom = "SIGNIFICATIVO" if r["friedman_significativo"] else "no significativo"
+        sig_bonf = "SIGNIFICATIVO" if r["friedman_significativo_bonferroni"] else "no significativo"
+        linea = (f"    {r['titulo']:38s} -> chi²={r['friedman_stat']:.4f}  "
+                  f"p={r['p_friedman']:.4f}  (nominal: {sig_nom}; "
+                  f"Bonferroni: {sig_bonf})")
+        print(linea)
+        lineas_reporte.append(linea)
+    if n_sig_friedman_bonferroni == 0:
+        linea = ("  Veredicto formal: NO se rechaza H0 (ningún valor p de "
+                  "Friedman sobrevive el umbral corregido de Bonferroni).")
+    else:
+        linea = (f"  Veredicto formal: Se RECHAZA H0 en "
+                  f"{n_sig_friedman_bonferroni} de las 4 condiciones "
+                  f"(umbral corregido de Bonferroni).")
+    print(linea)
+    lineas_reporte.append(linea)
+
+    lineas_reporte.append("")
     n_significativos = sum(1 for r in resultados if r["kw_significativo"])
-    linea = (f"  La diferencia entre algoritmos (Kruskal-Wallis) fue "
-              f"significativa en {n_significativos} de las 4 condiciones "
-              f"evaluadas:")
+    linea = (f"  KRUSKAL-WALLIS (análisis exploratorio SECUNDARIO, nivel "
+              f"nominal α=0.05) -- significativo en {n_significativos} de "
+              f"las 4 condiciones evaluadas:")
     print(linea)
     lineas_reporte.append(linea)
     for r in resultados:
@@ -573,8 +637,9 @@ def main():
         "",
         "  Salidas generadas:",
         "    MySQL      → resultados_estadisticos (Fase='7', 4 análisis x "
-        "(5 Shapiro-Wilk + 1 Kruskal-Wallis + 1 ε² + 1 Friedman + Mann-Whitney/"
-        "biserial post hoc + Nemenyi, según aplique en cada análisis))",
+        "(5 Shapiro-Wilk + 1 Kruskal-Wallis + 1 ε² + 1 Friedman [con "
+        "Significativo_Bonferroni] + Mann-Whitney/biserial post hoc + "
+        "Nemenyi, según aplique en cada análisis))",
         "    CSV        → resultados/csv/resultados_estadisticos.csv",
         "    Gráficas   → graficas/fase7_estadistico/",
         "    Reporte    → resumenes/fase7_hipotesis/reporte_fase7.txt",
